@@ -4,6 +4,26 @@ Sistema de gestión técnica y ventas para un taller: equipos que entran, se rep
 
 Fase actual: avance visual en HTML, CSS y JavaScript puros, con datos ficticios en arrays. El proyecto final usará Django con PostgreSQL.
 
+## Cómo ejecutarlo
+
+Necesita un servidor local. Si `index.html` se abre con doble clic, el navegador bloquea los módulos de JavaScript y no se puede iniciar sesión.
+
+**Opción 1: VS Code.** No requiere Python.
+
+1. Abrir la carpeta completa del proyecto, no un archivo suelto.
+2. En Extensiones (`Ctrl + Shift + X`), instalar **Live Server**, de Ritwick Dey. Solo la primera vez.
+3. Clic derecho en `app/index.html` → «Open with Live Server».
+
+**Opción 2: Python.** Desde la carpeta del proyecto:
+
+```
+python -m http.server 4100 -d app
+```
+
+Abrir <http://localhost:4100>. Se detiene con `Ctrl + C`.
+
+El correo y la contraseña de ejemplo están en [usuarios.js](app/js/datos/usuarios.js).
+
 ## Arquitectura
 
 ```
@@ -24,7 +44,7 @@ docs/               arquitectura y base de datos
 
 `vistas` usa `logica` y `datos`. Los nombres van en español, también los `id` y las clases.
 
-Cómo levantarla y agregar una pantalla: [docs/arquitectura.md](docs/arquitectura.md).
+Cómo agregar una pantalla: [docs/arquitectura.md](docs/arquitectura.md).
 
 ## Módulos
 

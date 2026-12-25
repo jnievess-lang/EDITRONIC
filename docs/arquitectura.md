@@ -24,12 +24,6 @@ EDITRONIC/
 
 `inicio.html` y `caja.html` van directo en `app/html/`, porque en el menú no pertenecen a ningún grupo.
 
-La aplicación necesita un servidor: los módulos de JS no cargan desde `file://`.
-
-```
-python -m http.server 4100 -d app
-```
-
 `design/`, `CLAUDE.md`, `PRODUCT.md` y `DESIGN.md` son locales y no se versionan.
 
 ## Las tres capas de JS
