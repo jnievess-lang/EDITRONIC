@@ -1,0 +1,87 @@
+.buscando .resumen { display: none; }
+.buscando .columnas { grid-template-columns: 1fr; margin-top: 0; }
+
+/* ---------- Indicadores ---------- */
+.indicadores { display: grid; grid-template-columns: 1fr 1fr; gap: var(--separacion); }
+.indicador {
+  display: grid;
+  grid-template: 1fr auto / auto 1fr;
+  align-items: center;
+  gap: var(--e-xs);
+  padding: var(--e-s);
+  border-radius: var(--r-panel);
+  background: var(--superficie);
+  transition: transform .12s var(--salida);
+}
+.indicador:active { transform: scale(.98); }
+.indicador-icono { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--fondo); color: var(--tinta-2); }
+.indicador-nombre { font-size: var(--t-chica); line-height: 1.25; color: var(--tinta-2); }
+.indicador-total { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--e-xs); }
+.indicador-total strong { font-size: var(--t-cifra); line-height: 1.1; letter-spacing: -.02em; }
+
+/* ---------- Acciones ---------- */
+.columnas > section > h2 { margin: 0 4px var(--e-s); }
+.acciones { display: grid; grid-template-columns: 1fr 1fr; gap: var(--separacion); }
+.accion { display: grid; gap: var(--e-s); padding: var(--e-s); border-radius: var(--r-panel); background: var(--superficie); line-height: 1.25; transition: transform .12s var(--salida); }
+.accion:active { transform: scale(.98); }
+.accion strong, .accion small { display: block; }
+.accion .redondo { display: none; }
+.accion-icono { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--r-m); background: var(--malla); background-size: 260% 260%; color: var(--inversa); }
+.accion-icono .icono { width: 24px; height: 24px; }
+.accion:nth-child(1) .accion-icono { background-position: 100% 100%; }
+.accion:nth-child(2) .accion-icono { background-position: 76% 50%; }
+.accion:nth-child(3) .accion-icono { background-position: 10% 100%; }
+.accion:nth-child(4) .accion-icono { background-position: 62% 72%; }
+
+/* ---------- Tarjeta destacada ---------- */
+.destacado { display: flex; flex-direction: column; justify-content: space-between; gap: var(--e-xl); margin-top: 20px; padding: var(--e-m); transition: transform .12s var(--salida); }
+.destacado:active { transform: scale(.98); }
+.destacado .redondo { align-self: end; background: var(--tinta); }
+.destacado p { max-width: 14em; font-size: var(--t-cifra); line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+.vacio { justify-content: end; margin-top: 0; background: var(--superficie); color: var(--tinta); }
+.vacio::before, .vacio::after { content: none; }
+
+/* ---------- Órdenes ---------- */
+.ordenes td:nth-child(1) a { font-weight: 500; }
+.ordenes td:nth-child(1) small { margin-left: var(--e-xs); }
+/* El enlace del número cubre toda la fila */
+.ordenes td a:not(.enlace)::after { content: ''; position: absolute; inset: 0; }
+.ordenes tr:active, .ordenes tr:active td { background: var(--superficie-2); }
+.ordenes td:nth-child(5) { grid-area: 1 / 2; }
+.ordenes td:nth-child(2) { font-size: var(--t-base); font-weight: 500; color: var(--tinta); }
+
+/* ---------- Tablet ---------- */
+@container (min-width: 640px) {
+  .indicador { grid-template: auto auto / auto 1fr; align-content: center; gap: 2px var(--e-s); padding: var(--e-xs); border-radius: var(--r-max); }
+  .indicador-icono { grid-row: 1 / 3; width: 60px; height: 60px; }
+  .indicador-nombre { align-self: end; }
+  .indicador-total { grid-column: 2; align-self: start; }
+  .accion { grid-template-columns: auto 1fr auto; align-items: center; padding-right: var(--e-m); }
+  .accion .redondo { display: grid; }
+  .accion-icono { width: 60px; height: 60px; }
+
+  /* Se muestra la parte oscura del degradado para que el texto se lea */
+  .destacado { flex-direction: row-reverse; align-items: center; background-size: 100% 160%; background-position: 0 100%; }
+  .destacado .redondo { align-self: center; }
+  .destacado p { max-width: none; }
+
+  .ordenes td:nth-child(1):not(:only-child) { white-space: nowrap; }
+  .ordenes td:nth-child(1) small { display: block; margin: 0; }
+  .ordenes td:nth-child(2) { width: 23%; font-size: var(--t-chica); }
+  .ordenes td:nth-child(4) { width: 26%; }
+}
+
+/* ---------- Laptop ---------- */
+@container (min-width: 980px) {
+  .indicadores { grid-template-columns: repeat(4, 1fr); }
+  .destacado { flex-direction: column; align-items: stretch; align-self: stretch; padding: 20px; background-size: auto; }
+  .destacado .redondo { align-self: end; }
+  .destacado p { max-width: 14em; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .accion:hover .redondo { background: var(--tinta); color: var(--inversa); }
+  .destacado:hover .redondo { background: var(--superficie); color: var(--tinta); }
+  .indicador:hover .indicador-icono { background: var(--linea); color: var(--tinta); }
+  .ordenes tr:hover td { background: var(--superficie-2); }
+}

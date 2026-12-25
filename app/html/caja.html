@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f4f5">
+  <title>Caja · Editronic</title>
+  <link rel="icon" href="../assets/iconos/sello.svg">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+  <link rel="stylesheet" href="../css/base/tokens.css">
+  <link rel="stylesheet" href="../css/base/base.css">
+  <link rel="stylesheet" href="../css/componentes/componentes.css">
+  <link rel="stylesheet" href="../css/componentes/armazon.css">
+  <link rel="stylesheet" href="../css/modulos/caja.css">
+  <script type="module" src="../js/vistas/caja.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <aside class="lateral">
+    <div class="marca">
+      <img src="../assets/iconos/sello.svg" alt="" width="40" height="40">
+      <p class="etiqueta"><strong>Editronic</strong><small>Gestión técnica y ventas</small></p>
+      <button id="compactar" class="redondo" type="button" aria-label="Menú completo" aria-expanded="true">
+        <svg class="icono" aria-hidden="true"><use href="../assets/iconos/iconos.svg#panel"/></svg>
+      </button>
+    </div>
+    <nav id="menu" class="menu" aria-label="Menú principal"></nav>
+    <p class="caja-lateral"></p>
+  </aside>
+
+  <main id="contenido" class="contenido" tabindex="-1">
+    <div class="barra">
+      <p class="marca-movil"><img src="../assets/iconos/sello.svg" alt="" width="36" height="36"><strong>Editronic</strong></p>
+      <p class="sello-estado"><svg class="icono" aria-hidden="true"><use href="../assets/iconos/iconos.svg#nube"/></svg>Guardado</p>
+      <a class="enlace solo-laptop" href="#sin-internet">Registro sin internet</a>
+      <div class="usuario solo-laptop"></div>
+      <button class="salir redondo solo-laptop" type="button" aria-label="Cerrar sesión" title="Cerrar sesión">
+        <svg class="icono" aria-hidden="true"><use href="../assets/iconos/iconos.svg#salir"/></svg>
+      </button>
+    </div>
+
+    <header class="cabecera">
+      <div>
+        <h1>Caja</h1>
+        <p id="detalle"></p>
+      </div>
+      <button id="nuevo-movimiento" class="boton boton-tecla si-abierta" type="button">Registrar movimiento</button>
+    </header>
+
+    <div class="panel">
+      <section class="tarjeta si-cerrada" aria-labelledby="titulo-apertura">
+        <form id="apertura" class="formulario apertura" novalidate>
+          <h2 id="titulo-apertura">Abre la caja para registrar cobros</h2>
+          <div>
+            <label for="base">Efectivo inicial</label>
+            <div class="campo">
+              <input id="base" name="base" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" enterkeyhint="done" aria-describedby="error-base">
+            </div>
+            <p id="error-base" class="error" role="alert"></p>
+          </div>
+          <button class="boton boton-tecla" type="submit">Abrir caja</button>
+        </form>
+      </section>
+
+      <div class="columnas">
+        <section class="tarjeta caja estado si-abierta" aria-labelledby="titulo-estado">
+          <div class="tarjeta-titulo">
+            <h2 id="titulo-estado">Saldo</h2>
+            <span class="chip chip-entregado">Abierta</span>
+          </div>
+          <div id="saldo" class="saldo"></div>
+          <button id="abrir-cierre" class="boton boton-claro" type="button">Cerrar caja</button>
+        </section>
+
+        <section class="tarjeta si-abierta" aria-labelledby="titulo-movimientos">
+          <div class="tarjeta-titulo">
+            <h2 id="titulo-movimientos">Movimientos</h2>
+          </div>
+          <table class="tabla movimientos" role="table" aria-labelledby="titulo-movimientos">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Concepto</th>
+                <th role="columnheader" scope="col">Método</th>
+                <th role="columnheader" scope="col">Monto</th>
+                <th role="columnheader" scope="col">Saldo</th>
+              </tr>
+            </thead>
+            <tbody id="movimientos" role="rowgroup"></tbody>
+          </table>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="titulo-cierres">
+          <div class="tarjeta-titulo">
+            <h2 id="titulo-cierres">Cierres anteriores</h2>
+          </div>
+          <table class="tabla cierres" role="table" aria-labelledby="titulo-cierres">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Cierre</th>
+                <th role="columnheader" scope="col">Esperado</th>
+                <th role="columnheader" scope="col">Contado</th>
+                <th role="columnheader" scope="col">Diferencia</th>
+              </tr>
+            </thead>
+            <tbody id="cierres" role="rowgroup"></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <nav class="inferior" aria-label="Accesos principales">
+    <div id="accesos"></div>
+  </nav>
+
+  <dialog id="hoja" class="hoja" aria-labelledby="titulo-hoja">
+    <div class="tarjeta-titulo">
+      <h2 id="titulo-hoja">Más opciones</h2>
+      <button class="cerrar redondo" type="button" aria-label="Cerrar">
+        <svg class="icono" aria-hidden="true"><use href="../assets/iconos/iconos.svg#cerrar"/></svg>
+      </button>
+    </div>
+    <nav id="modulos" aria-label="Más opciones"></nav>
+    <div class="hoja-pie">
+      <div class="usuario"></div>
+      <button class="salir boton boton-claro" type="button">Cerrar sesión</button>
+    </div>
+  </dialog>
+
+  <dialog id="hoja-movimiento" class="hoja" aria-labelledby="titulo-movimiento">
+    <div class="tarjeta-titulo">
+      <h2 id="titulo-movimiento">Registrar movimiento</h2>
+      <button class="cerrar redondo" type="button" aria-label="Cerrar">
+        <svg class="icono" aria-hidden="true"><use href="../assets/iconos/iconos.svg#cerrar"/></svg>
+      </button>
+    </div>
+    <form id="movimiento" class="formulario" novalidate>
+      <fieldset class="opciones">
+        <legend>Tipo</legend>
+        <label><input class="oculto" type="radio" name="tipo" value="ingreso" checked>Ingreso</label>
+        <label><input class="oculto" type="radio" name="tipo" value="egreso">Egreso</label>
+      </fieldset>
+      <fieldset id="metodos" class="opciones">
+        <legend>Método de pago</legend>
+      </fieldset>
+      <div>
+        <label for="monto">Monto</label>
+        <div class="campo">
+          <input id="monto" name="monto" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" enterkeyhint="next" aria-describedby="error-monto" autofocus>
+        </div>
+        <p id="error-monto" class="error" role="alert"></p>
+      </div>
+      <div>
+        <label for="concepto">Concepto</label>
+        <div class="campo">
+          <input id="concepto" name="concepto" type="text" maxlength="250" placeholder="Compra de repuestos" autocomplete="off" enterkeyhint="done" aria-describedby="error-concepto">
+        </div>
+        <p id="error-concepto" class="error" role="alert"></p>
+      </div>
+      <button class="boton boton-tecla" type="submit">Registrar</button>
+    </form>
+  </dialog>
+
+  <dialog id="hoja-cierre" class="hoja" aria-labelledby="titulo-cierre">
+    <div class="tarjeta-titulo">
+      <h2 id="titulo-cierre">Cerrar caja</h2>
+      <button class="cerrar redondo" type="button" aria-label="Cerrar">
+        <svg class="icono" aria-hidden="true"><use href="../assets/iconos/iconos.svg#cerrar"/></svg>
+      </button>
+    </div>
+    <form id="cierre" class="formulario" novalidate>
+      <p class="esperado">Debe haber <strong id="esperado"></strong> en efectivo. Al cerrar, no se registran cobros hasta abrirla de nuevo.</p>
+      <div>
+        <label for="contado">Efectivo contado</label>
+        <div class="campo">
+          <input id="contado" name="contado" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" enterkeyhint="done" aria-describedby="error-contado diferencia" autofocus>
+          <output id="diferencia" class="diferencia"></output>
+        </div>
+        <p id="error-contado" class="error" role="alert"></p>
+      </div>
+      <button class="boton boton-tecla" type="submit">Cerrar caja</button>
+    </form>
+  </dialog>
+
+  <output id="aviso" class="aviso"></output>
+</body>
+</html>
