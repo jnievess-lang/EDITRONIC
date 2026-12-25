@@ -1,0 +1,201 @@
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--e-l);
+  border-radius: var(--r-max);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform .12s var(--salida), box-shadow .12s var(--salida), background-color .16s;
+}
+.boton-tecla { background: var(--tecla); color: var(--inversa); box-shadow: var(--sombra-tecla); }
+.boton-tecla:active { transform: translateY(2px); box-shadow: var(--sombra-tecla-baja); }
+.boton-claro { background: var(--superficie); border: 1px solid var(--linea); }
+.boton-claro:active { transform: scale(.97); }
+.boton-corto { min-height: 44px; padding: 0 18px; font-size: var(--t-chica); }
+.redondo { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--fondo); transition: transform .12s var(--salida), background-color .16s; }
+.redondo:active { transform: scale(.94); }
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: var(--t-chica);
+  color: var(--tinta-2);
+  text-decoration: underline;
+  text-decoration-color: var(--inversa-2);
+  text-underline-offset: 4px;
+}
+.enlace:active { color: var(--tinta); }
+
+/* ---------- Texto rodante ---------- */
+/* Cada letra lleva una copia debajo. Con el mouse encima suben una tras otra */
+.rodante { display: flex; overflow: hidden; }
+.letra { position: relative; white-space: pre; transition: transform .2s var(--rodar) calc((var(--total) - var(--i)) * 12ms); }
+.letra::after { content: attr(data-letra); position: absolute; top: 100%; left: 0; }
+
+/* ---------- Chips y estados ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-max);
+  color: var(--tinta);
+  font-size: var(--t-chica);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.chip-pendiente { background: var(--rosa); }
+.chip-reparado { background: var(--violeta); color: var(--inversa); }
+.chip-entregado { background: var(--menta); }
+.chip-neutro { background: var(--linea); }
+.sello-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-xs);
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-s);
+  background: var(--superficie);
+  font-size: var(--t-chica);
+  font-weight: 500;
+  box-shadow: var(--sombra-suave);
+}
+
+/* ---------- Campo ---------- */
+.campo { display: flex; align-items: center; min-height: 52px; padding: 0 4px 0 var(--e-m); border: 1px solid var(--linea); border-radius: var(--r-max); background: var(--superficie); }
+.campo > .icono { color: var(--tinta-2); }
+.campo input { flex: 1; min-width: 0; height: 50px; padding: 0 10px; border: 0; outline: 0; background: none; appearance: none; }
+.campo input::placeholder { color: var(--tinta-2); opacity: 1; }
+/* Tapa el fondo azul que pone el navegador al autocompletar */
+.campo input:autofill { box-shadow: inset 0 0 0 60px var(--superficie); }
+.campo ::-webkit-search-cancel-button, .campo ::-ms-reveal { display: none; }
+.buscador :placeholder-shown + button { display: none; }
+.campo:has(input:focus-visible), .opciones label:has(:focus-visible) { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+/* ---------- Formulario ---------- */
+.formulario { display: grid; grid-template-columns: minmax(0, 1fr); }
+.formulario label, .formulario legend { display: block; margin: 0 4px var(--e-xs); font-size: var(--t-chica); font-weight: 500; }
+.formulario .boton { min-height: 52px; margin-top: 4px; }
+.campo:has([aria-invalid="true"]) { border-color: var(--error); }
+/* Reserva su línea aunque esté vacío: así nada salta al aparecer un error */
+.error { min-height: 1.5em; margin: 6px 4px 0; font-size: var(--t-chica); color: var(--error); }
+
+/* ---------- Opciones ---------- */
+.opciones { display: flex; flex-wrap: wrap; gap: var(--e-xs); margin: 0 0 20px; padding: 0; border: 0; }
+.opciones legend { padding: 0; }
+.opciones label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1 1 auto;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 var(--e-s);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-max);
+  background: var(--superficie);
+  cursor: pointer;
+  transition: background-color .16s, color .16s;
+}
+.opciones label:has(:checked) { border-color: var(--tinta); background: var(--tinta); color: var(--inversa); }
+
+/* ---------- Tarjeta ---------- */
+.tarjeta { padding: var(--e-m); border-radius: var(--r-panel); background: var(--superficie); }
+.tarjeta-titulo { display: flex; align-items: center; justify-content: space-between; gap: var(--e-s); margin-bottom: var(--e-m); }
+
+/* ---------- Tabla ---------- */
+/* En móvil cada fila es una tarjeta y data-titulo repite el nombre de la columna */
+.tabla { display: block; width: 100%; }
+.tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tabla tbody { display: grid; gap: var(--e-xs); }
+.tabla tr { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px var(--e-s); padding: 14px var(--e-m); border: 1px solid var(--linea); border-radius: var(--r-m); }
+.tabla td { grid-column: 1 / -1; padding: 0; font-size: var(--t-chica); color: var(--tinta-2); }
+.tabla td:first-child { grid-area: 1 / 1; }
+.tabla [data-titulo]::before { content: attr(data-titulo) ' '; }
+@container (min-width: 640px) {
+  .tabla { display: table; border-spacing: 0 8px; margin: -8px 0; }
+  .tabla thead { position: static; display: table-header-group; clip-path: none; }
+  .tabla tbody { display: table-row-group; }
+  .tabla tr { display: table-row; }
+  .tabla th { padding: 4px var(--e-s); font-size: var(--t-chica); font-weight: 500; text-align: left; color: var(--tinta-2); }
+  .tabla td { height: 56px; padding: 6px var(--e-s); border: solid var(--linea); border-width: 1px 0; line-height: 1.3; }
+  .tabla :is(th, td):first-child { padding-left: var(--e-l); }
+  .tabla th:first-child { padding-left: 25px; }
+  .tabla td:first-child { border-left-width: 1px; border-radius: var(--r-max) 0 0 var(--r-max); }
+  .tabla td:last-child { border-right-width: 1px; border-radius: 0 var(--r-max) var(--r-max) 0; }
+  .tabla td:only-child { width: auto; border-radius: var(--r-max); }
+  .tabla [data-titulo]::before { content: none; }
+}
+
+/* ---------- Caja ---------- */
+.caja { display: flex; flex-wrap: wrap; align-items: end; gap: var(--e-m); }
+.caja .tarjeta-titulo { width: 100%; margin: 0; }
+.caja-saldo { flex: 1 1 200px; }
+.caja-saldo strong { display: block; font-size: var(--t-grande); line-height: 1.1; letter-spacing: -.03em; }
+.caja dl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-xs); flex: 1 1 260px; }
+.caja dl div { padding: var(--e-s) 14px; border-radius: var(--r-m); background: var(--superficie-2); }
+.caja dt { font-size: var(--t-chica); color: var(--tinta-2); }
+.caja dd { margin: 0; font-weight: 500; }
+.caja .boton { flex: 1 1 100%; }
+
+/* ---------- Pila ---------- */
+/* Tarjeta con el degradado de marca y dos hojas que asoman detrás */
+.pila { position: relative; border-radius: var(--r-panel); background: var(--malla-texto); color: var(--inversa); }
+.pila::before, .pila::after { content: ''; position: absolute; z-index: -1; height: 40px; border-radius: var(--r-panel) var(--r-panel) 0 0; }
+.pila::before { inset: -10px 16px auto; background: var(--pila-1); }
+.pila::after { inset: -20px 32px auto; z-index: -2; background: var(--pila-2); }
+
+/* ---------- Usuario ---------- */
+.usuario { display: flex; align-items: center; gap: 10px; padding: 4px 18px 4px 4px; border-radius: var(--r-max); background: var(--superficie); line-height: 1.2; }
+.usuario strong, .usuario small { display: block; }
+.usuario small { font-size: var(--t-mini); }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--malla);
+  background-size: 260% 260%;
+  background-position: 10% 100%;
+  color: var(--inversa);
+  font-weight: 700;
+}
+
+/* ---------- Aviso ---------- */
+.aviso {
+  position: fixed;
+  z-index: 8;
+  left: 50%;
+  bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: var(--e-s) 20px;
+  border-radius: var(--r-max);
+  background: var(--tinta);
+  color: var(--inversa);
+  box-shadow: var(--sombra-flotante);
+  font-size: var(--t-chica);
+  font-weight: 500;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+  transition: opacity .2s var(--salida), transform .2s var(--salida);
+}
+.aviso.visible { opacity: 1; transform: translate(-50%, 0); transition-duration: .32s; }
+
+@media (hover: hover) and (pointer: fine) {
+  .boton-claro:hover { background: var(--superficie-2); border-color: var(--inversa-2); }
+  .redondo:hover { background: var(--linea); }
+  .enlace:hover { color: var(--tinta); }
+  .boton-tecla:hover .letra { transform: translateY(-100%); transition-duration: .3s; transition-delay: calc(var(--i) * 20ms); }
+}
+@media (min-width: 1024px) {
+  .tarjeta { padding: var(--e-l); }
+  .aviso { bottom: 32px; }
+}

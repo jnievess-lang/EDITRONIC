@@ -1,0 +1,42 @@
+.caja-cerrada .si-abierta, body:not(.caja-cerrada) .si-cerrada { display: none; }
+.panel > .columnas { margin-top: 0; }
+.caja-cerrada .columnas { grid-template-columns: minmax(0, 1fr); margin-top: var(--separacion); }
+
+/* Sin buscador, el botón ocupa la última columna */
+@media (min-width: 768px) {
+  .cabecera .boton { grid-column: 3; }
+}
+
+/* ---------- Apertura ---------- */
+.apertura { max-width: 400px; }
+.apertura h2 { margin: 0 4px 20px; }
+
+/* ---------- Saldo ---------- */
+.saldo { display: contents; }
+.caja .metodos { grid-template-columns: minmax(0, 1fr); gap: 0; flex: 1 1 100%; }
+.caja .metodos div { display: flex; justify-content: space-between; gap: var(--e-s); padding: 10px 4px; border-radius: 0; background: none; }
+.caja .metodos div + div { border-top: 1px solid var(--linea); }
+
+/* ---------- Movimientos y cierres ---------- */
+.movimientos td:first-child, .cierres td:first-child { font-size: var(--t-base); font-weight: 500; color: var(--tinta); overflow-wrap: anywhere; }
+.movimientos small, .cierres small { display: block; font-weight: 400; }
+.movimientos td:nth-child(2) { grid-area: 2 / 1; }
+.movimientos td:nth-child(3) { grid-area: 1 / 2; font-size: var(--t-base); font-weight: 500; color: var(--tinta); }
+.movimientos td:nth-child(4) { grid-area: 2 / 2; }
+.movimientos td:nth-child(n + 3) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cierres td:nth-child(4) { grid-area: 1 / 2; }
+
+@container (min-width: 640px) {
+  .movimientos td:nth-child(odd), .cierres td:first-child { font-size: var(--t-chica); }
+  .movimientos th:nth-child(n + 3) { text-align: right; }
+  .movimientos :is(th, td):last-child { padding-right: var(--e-l); }
+  .cierres td { width: 25%; }
+}
+@container (min-width: 980px) {
+  .estado { grid-area: 1 / 2 / span 2; }
+}
+
+/* ---------- Cierre ---------- */
+.esperado { margin: 0 4px 20px; color: var(--tinta-2); }
+.esperado strong { color: var(--tinta); }
+.diferencia { padding-right: 14px; font-size: var(--t-chica); font-weight: 500; white-space: nowrap; }

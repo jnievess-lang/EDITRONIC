@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f4f5">
+  <title>Panel principal · Editronic</title>
+  <link rel="icon" href="../assets/iconos/sello.svg">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+  <link rel="stylesheet" href="../css/base/tokens.css">
+  <link rel="stylesheet" href="../css/base/base.css">
+  <link rel="stylesheet" href="../css/componentes/componentes.css">
+  <link rel="stylesheet" href="../css/componentes/armazon.css">
+  <link rel="stylesheet" href="../css/modulos/inicio.css">
+  <script type="module" src="../js/vistas/inicio.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <aside class="lateral">
+    <div class="marca">
+      <img src="../assets/iconos/sello.svg" alt="" width="40" height="40">
+      <p class="etiqueta"><strong>Editronic</strong><small>Gestión técnica y ventas</small></p>
+      <button id="compactar" class="redondo" type="button" aria-label="Menú completo" aria-expanded="true">
+        <svg class="icono" aria-hidden="true"><use href="../assets/iconos/iconos.svg#panel"/></svg>
+      </button>
+    </div>
+    <nav id="menu" class="menu" aria-label="Menú principal"></nav>
+    <p class="caja-lateral"></p>
+  </aside>
+
+  <main id="contenido" class="contenido" tabindex="-1">
+    <div class="barra">
+      <p class="marca-movil"><img src="../assets/iconos/sello.svg" alt="" width="36" height="36"><strong>Editronic</strong></p>
+      <p class="sello-estado"><svg class="icono" aria-hidden="true"><use href="../assets/iconos/iconos.svg#nube"/></svg>Guardado</p>
+      <a class="enlace solo-laptop" href="#sin-internet">Registro sin internet</a>
+      <div class="usuario solo-laptop"></div>
+      <button class="salir redondo solo-laptop" type="button" aria-label="Cerrar sesión" title="Cerrar sesión">
+        <svg class="icono" aria-hidden="true"><use href="../assets/iconos/iconos.svg#salir"/></svg>
+      </button>
+    </div>
+
+    <header class="cabecera">
+      <div>
+        <h1>Panel principal</h1>
+        <time id="fecha"></time>
+      </div>
+      <form id="buscador" class="campo buscador" role="search">
+        <svg class="icono" aria-hidden="true"><use href="../assets/iconos/iconos.svg#buscar"/></svg>
+        <input id="buscar" type="search" placeholder="Buscar equipo o cliente" aria-label="Buscar equipo o cliente" autocomplete="off" enterkeyhint="search">
+        <button class="redondo" type="reset" aria-label="Borrar búsqueda">
+          <svg class="icono" aria-hidden="true"><use href="../assets/iconos/iconos.svg#cerrar"/></svg>
+        </button>
+      </form>
+      <a class="boton boton-tecla" href="#registrar">Registrar equipo</a>
+    </header>
+
+    <div class="panel">
+      <section id="indicadores" class="indicadores resumen" aria-label="Resumen de equipos"></section>
+
+      <div class="columnas">
+        <section class="resumen" aria-labelledby="titulo-acciones">
+          <h2 id="titulo-acciones">Acciones rápidas</h2>
+          <div id="acciones" class="acciones"></div>
+        </section>
+
+        <a id="destacado" class="destacado pila resumen" href="#equipos"></a>
+
+        <section class="tarjeta" aria-labelledby="titulo-ordenes">
+          <div class="tarjeta-titulo">
+            <h2 id="titulo-ordenes" aria-live="polite"></h2>
+            <a class="boton boton-claro boton-corto resumen" href="#equipos">Ver todas</a>
+          </div>
+          <table class="tabla ordenes" role="table" aria-labelledby="titulo-ordenes">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Orden</th>
+                <th role="columnheader" scope="col">Cliente</th>
+                <th role="columnheader" scope="col">Equipo</th>
+                <th role="columnheader" scope="col">Daño reportado</th>
+                <th role="columnheader" scope="col">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="ordenes" role="rowgroup"></tbody>
+          </table>
+        </section>
+
+        <section id="caja-resumen" class="tarjeta caja resumen" aria-labelledby="titulo-caja"></section>
+      </div>
+    </div>
+  </main>
+
+  <nav class="inferior" aria-label="Accesos principales">
+    <div id="accesos"></div>
+  </nav>
+
+  <dialog id="hoja" class="hoja" aria-labelledby="titulo-hoja">
+    <div class="tarjeta-titulo">
+      <h2 id="titulo-hoja">Más opciones</h2>
+      <button class="cerrar redondo" type="button" aria-label="Cerrar">
+        <svg class="icono" aria-hidden="true"><use href="../assets/iconos/iconos.svg#cerrar"/></svg>
+      </button>
+    </div>
+    <nav id="modulos" aria-label="Más opciones"></nav>
+    <div class="hoja-pie">
+      <div class="usuario"></div>
+      <button class="salir boton boton-claro" type="button">Cerrar sesión</button>
+    </div>
+  </dialog>
+
+  <output id="aviso" class="aviso"></output>
+</body>
+</html>

@@ -1,0 +1,151 @@
+
+# ---------- Datos reales y respaldos ----------
+# El repositorio es público: los datos del sistema viejo nunca se suben
+basevieja*.json
+bd.json
+*PRIVADO*
+/privado/
+/respaldos/
+/backups/
+*.bak
+*.backup
+*.dump
+*.pgdump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.db
+
+# ---------- Credenciales ----------
+.env
+.env.*
+!.env.example
+.envrc
+.pgpass
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+credentials*.json
+client_secret*.json
+service-account*.json
+token.json
+secrets.*
+
+# ---------- Node ----------
+node_modules/
+.npm/
+.npmrc
+.pnpm-store/
+.yarn/
+.pnp.*
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Python y Django ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.python-version
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+local_settings.py
+celerybeat-schedule*
+/media/
+/staticfiles/
+
+# ---------- Compilación ----------
+/dist/
+/build/
+/out/
+.cache/
+.parcel-cache/
+.vite/
+
+# ---------- Pruebas ----------
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+.nyc_output/
+.pytest_cache/
+.tox/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# ---------- Diagramas ----------
+*.drawio.bkp
+.$*.drawio*
+
+# ---------- Editores ----------
+.vscode/*
+!.vscode/extensions.json
+.history/
+*.code-workspace
+.idea/
+*.iml
+.vs/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# ---------- Sistema operativo ----------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+.DS_Store
+.AppleDouble
+._*
+.directory
+.Trash-*
+
+# ---------- Documentos y prototipos locales ----------
+/design/
+/CLAUDE.md
+/DESIGN.md
+/PRODUCT.md
+
+# ---------- Asistentes de IA ----------
+/.claude/
+CLAUDE.local.md
+.mcp.json
+.cursor/
+.cursorrules
+.windsurf/
+.aider*
+.playwright-mcp/
+
+# ---------- Registros y temporales ----------
+/logs/
+*.log
+*.pid
+*.tmp
+*.temp
+/tmp/
+~$*
+
+# ---------- Comprimidos ----------
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
