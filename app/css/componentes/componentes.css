@@ -68,13 +68,20 @@
 /* ---------- Campo ---------- */
 .campo { display: flex; align-items: center; min-height: 52px; padding: 0 4px 0 var(--e-m); border: 1px solid var(--linea); border-radius: var(--r-max); background: var(--superficie); }
 .campo > .icono { color: var(--tinta-2); }
-.campo input { flex: 1; min-width: 0; height: 50px; padding: 0 10px; border: 0; outline: 0; background: none; appearance: none; }
-.campo input::placeholder { color: var(--tinta-2); opacity: 1; }
+.campo :is(input, select, textarea) { flex: 1; min-width: 0; height: 50px; padding: 0 10px; border: 0; outline: 0; background: none; appearance: none; }
+.campo ::placeholder { color: var(--tinta-2); opacity: 1; }
+/* La flecha queda sobre la lista: tocarla también la abre */
+.campo select { padding-right: 36px; text-overflow: ellipsis; }
+.campo select + .icono { margin: 0 var(--e-s) 0 -32px; pointer-events: none; }
+.campo:has(textarea) { border-radius: var(--r-l); }
+.campo textarea { height: auto; padding: var(--e-s) 10px; resize: none; field-sizing: content; }
 /* Tapa el fondo azul que pone el navegador al autocompletar */
 .campo input:autofill { box-shadow: inset 0 0 0 60px var(--superficie); }
-.campo ::-webkit-search-cancel-button, .campo ::-ms-reveal { display: none; }
+/* En reglas separadas: Chrome no conoce -ms-reveal y descartaría las dos */
+.campo ::-webkit-search-cancel-button { display: none; }
+.campo ::-ms-reveal { display: none; }
 .buscador :placeholder-shown + button { display: none; }
-.campo:has(input:focus-visible), .opciones label:has(:focus-visible) { outline: 3px solid var(--azul); outline-offset: 3px; }
+.campo:has(:is(input, select, textarea):focus-visible), .opciones label:has(:focus-visible) { outline: 3px solid var(--azul); outline-offset: 3px; }
 
 /* ---------- Formulario ---------- */
 .formulario { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -102,6 +109,7 @@
   transition: background-color .16s, color .16s;
 }
 .opciones label:has(:checked) { border-color: var(--tinta); background: var(--tinta); color: var(--inversa); }
+.opciones :checked + small { color: inherit; }
 
 /* ---------- Tarjeta ---------- */
 .tarjeta { padding: var(--e-m); border-radius: var(--r-panel); background: var(--superficie); }
@@ -129,6 +137,23 @@
   .tabla td:last-child { border-right-width: 1px; border-radius: 0 var(--r-max) var(--r-max) 0; }
   .tabla td:only-child { width: auto; border-radius: var(--r-max); }
   .tabla [data-titulo]::before { content: none; }
+}
+
+/* ---------- Fila que se abre ---------- */
+.abrir { padding: 0; font-weight: 500; text-align: left; }
+/* El enlace o botón de la primera columna cubre toda la fila */
+.abrir::after { content: ''; position: absolute; inset: 0; }
+.tabla tr:has(.abrir):active, .tabla tr:has(.abrir):active td { background: var(--superficie-2); }
+
+/* ---------- Órdenes ---------- */
+.ordenes td:nth-child(1) small { margin-left: var(--e-xs); }
+.ordenes td:nth-child(5) { grid-area: 1 / 2; }
+.ordenes td:nth-child(2) { font-size: var(--t-base); font-weight: 500; color: var(--tinta); }
+@container (min-width: 640px) {
+  .ordenes td:nth-child(1):not(:only-child) { white-space: nowrap; }
+  .ordenes td:nth-child(1) small { display: block; margin: 0; }
+  .ordenes td:nth-child(2) { width: 23%; font-size: var(--t-chica); }
+  .ordenes td:nth-child(4) { width: 26%; }
 }
 
 /* ---------- Caja ---------- */
@@ -193,6 +218,7 @@
   .boton-claro:hover { background: var(--superficie-2); border-color: var(--inversa-2); }
   .redondo:hover { background: var(--linea); }
   .enlace:hover { color: var(--tinta); }
+  .tabla tr:has(.abrir):hover td { background: var(--superficie-2); }
   .boton-tecla:hover .letra { transform: translateY(-100%); transition-duration: .3s; transition-delay: calc(var(--i) * 20ms); }
 }
 @media (min-width: 1024px) {

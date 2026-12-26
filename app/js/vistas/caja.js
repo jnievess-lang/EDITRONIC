@@ -7,7 +7,7 @@ import { usuarios } from '../datos/usuarios.js';
 import { buscarAbierta, efectivoEsperado, listarCierres, listarMovimientos, resumirCaja, resumirMetodos, revisarMonto, revisarMovimiento } from '../logica/caja.js';
 import { dinero, hora, tiempoDesde } from '../logica/calculos.js';
 import { avisar, irAEntrada, mostrarArmazon, mostrarCajaLateral } from './armazon.js';
-import { $, chip, escapar, hacerRodante, mostrarErrores, mostrarFilas, saldoCaja } from './piezas.js';
+import { $, chip, escapar, hacerRodante, mostrarErrores, mostrarFilas, opcion, saldoCaja } from './piezas.js';
 
 const apertura = $('#apertura');
 const movimiento = $('#movimiento');
@@ -63,8 +63,7 @@ function mostrarCaja() {
 }
 
 function mostrarMetodos() {
-  $('#metodos').insertAdjacentHTML('beforeend', metodospago.filter(m => m.activo).map((m, i) => `
-    <label><input class="oculto" type="radio" name="metodo" value="${m.metodo_pago_id}" ${i === 0 ? 'checked' : ''}>${m.nombre}</label>`).join(''));
+  $('#metodos').insertAdjacentHTML('beforeend', metodospago.filter(m => m.activo).map((m, i) => opcion('metodo', m.metodo_pago_id, m.nombre, i === 0)).join(''));
 }
 
 // ---------- Cambios ----------

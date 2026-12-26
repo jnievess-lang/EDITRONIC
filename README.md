@@ -54,8 +54,8 @@ Cómo agregar una pantalla: [docs/arquitectura.md](docs/arquitectura.md).
 - [x] Caja
 
 **Genesis**
-- [ ] Clientes
-- [ ] Equipos
+- [x] Clientes
+- [x] Equipos
 
 **Daniel**
 - [ ] Ventas

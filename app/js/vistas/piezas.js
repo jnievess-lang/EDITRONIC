@@ -1,13 +1,17 @@
 // Editronic · Piezas que usan todas las pantallas
 
-import { dinero } from '../logica/calculos.js';
+import { dinero, tiempoDesde } from '../logica/calculos.js';
 
 const iconos = new URL('../../assets/iconos/iconos.svg', import.meta.url);
+export const paginas = new URL('../../html/', import.meta.url);
 
 export const $ = selector => document.querySelector(selector);
 export const escapar = texto => texto.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 export const icono = nombre => `<svg class="icono" aria-hidden="true"><use href="${iconos}#${nombre}"/></svg>`;
 export const chip = (texto, tono) => `<span class="chip chip-${tono}">${texto}</span>`;
+
+export const opcion = (grupo, valor, texto, elegida) => `
+  <label><input class="oculto" type="radio" name="${grupo}" value="${valor}" ${elegida ? 'checked' : ''}>${texto}</label>`;
 
 export const saldoCaja = ({ saldo, apertura, ingresos, egresos }) => `
   <p class="caja-saldo"><strong>${dinero(saldo)}</strong><small>Abrió con ${dinero(apertura)}</small></p>
@@ -21,6 +25,26 @@ export function mostrarFilas(selector, lista, fila, vacio) {
   const columnas = cuerpo.closest('table').tHead.rows[0].cells.length;
   cuerpo.innerHTML = lista.map(fila).join('') || `
     <tr role="row"><td role="cell" colspan="${columnas}">${vacio}</td></tr>`;
+}
+
+export const filaOrden = (orden, estado) => `
+  <tr role="row">
+    <td role="cell"><a class="abrir" href="${paginas}gestion/equipos.html?orden=${orden.uuid}">${escapar(orden.numero)}</a><small>${tiempoDesde(orden.fecha_ingreso)}</small></td>
+    <td role="cell">${escapar(orden.cliente)}</td>
+    <td role="cell">${escapar(orden.equipo)}</td>
+    <td role="cell">${escapar(orden.dano_reportado)}</td>
+    <td role="cell">${chip(escapar(estado), orden.grupo ?? 'neutro')}</td>
+  </tr>`;
+
+// La espera es por «reset»: el formulario se vacía justo después de ese evento
+export function activarBuscador(mostrar) {
+  const buscador = $('#buscador');
+  buscador.addEventListener('input', mostrar);
+  buscador.addEventListener('submit', evento => evento.preventDefault());
+  buscador.addEventListener('reset', () => setTimeout(() => {
+    mostrar();
+    $('#buscar').focus();
+  }));
 }
 
 // El mensaje de cada campo va en #error- más su id

@@ -1,5 +1,8 @@
 // Editronic · Equipos y órdenes
 
+import { revisarMonto } from './caja.js';
+import { opcional, simplificar } from './calculos.js';
+
 // ---------- Órdenes ----------
 // El panel une los estados en tres grupos. Abandonado y Anulada quedan fuera
 const grupos = {
@@ -12,26 +15,32 @@ const grupos = {
   entregado: 'entregado'
 };
 
+const nombreEquipo = (equipo, tiposequipo, marcas) => [
+  tiposequipo.find(t => t.tipo_equipo_id === equipo.tipo_equipo_id).nombre,
+  marcas.find(m => m.marca_id === equipo.marca_id)?.nombre,
+  equipo.modelo
+].filter(Boolean).join(' ');
+
 export function listarOrdenes({ ordenesreparacion, historialestadosorden, estadosorden, equipos, tiposequipo, marcas, clientes }) {
   const inicial = { estado_orden_id: estadosorden.find(e => e.codigo === 'recibido').estado_orden_id, fecha_hora: '' };
   return ordenesreparacion.map(o => {
     const equipo = equipos.find(e => e.equipo_id === o.equipo_id);
-    const tipo = tiposequipo.find(t => t.tipo_equipo_id === equipo.tipo_equipo_id);
-    const marca = marcas.find(m => m.marca_id === equipo.marca_id);
+    const cliente = clientes.find(c => c.cliente_id === o.cliente_id);
     const ultimo = historialestadosorden
       .filter(h => h.orden_reparacion_id === o.orden_reparacion_id)
       .reduce((a, b) => b.fecha_hora >= a.fecha_hora ? b : a, inicial);
     const estado = estadosorden.find(e => e.estado_orden_id === ultimo.estado_orden_id);
     return {
-      numero: o.numero,
-      cliente: clientes.find(c => c.cliente_id === o.cliente_id).razon_social,
-      equipo: [tipo.nombre, marca?.nombre, equipo.modelo].filter(Boolean).join(' '),
-      dano: o.dano_reportado,
-      fecha_ingreso: o.fecha_ingreso,
+      ...o,
+      cliente: cliente.razon_social,
+      telefono: cliente.telefono,
+      equipo: nombreEquipo(equipo, tiposequipo, marcas),
+      serie: equipo.serie,
+      codigo: estado.codigo,
       estado: estado.nombre,
       grupo: grupos[estado.codigo]
     };
-  }).sort((a, b) => b.fecha_ingreso.localeCompare(a.fecha_ingreso));
+  }).sort((a, b) => b.fecha_ingreso.localeCompare(a.fecha_ingreso) || b.orden_reparacion_id - a.orden_reparacion_id);
 }
 
 export function resumirEquipos(ordenes) {
@@ -42,9 +51,68 @@ export function resumirEquipos(ordenes) {
   return { registrados: pendientes + listos + entregados, pendientes, listos, entregados };
 }
 
-// ---------- Búsqueda ----------
-// Sin tildes ni mayúsculas: «cedeno» encuentra a «Cedeño»
-const simplificar = texto => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+export const listarHistorial = (orden, historialestadosorden, estadosorden) => historialestadosorden
+  .filter(h => h.orden_reparacion_id === orden.orden_reparacion_id)
+  .map(h => ({ fecha_hora: h.fecha_hora, estado: estadosorden.find(e => e.estado_orden_id === h.estado_orden_id).nombre }));
 
+// ---------- Estados ----------
+// Se puede saltar pasos, pero solo se entrega lo reparado o lo que el cliente no aprobó
+const siguientes = {
+  recibido: ['en_diagnostico', 'esperando_aprobacion', 'en_reparacion', 'reparado', 'anulada'],
+  en_diagnostico: ['esperando_aprobacion', 'en_reparacion', 'reparado', 'anulada'],
+  esperando_aprobacion: ['no_aprobado', 'en_reparacion', 'reparado', 'anulada'],
+  en_reparacion: ['reparado', 'anulada'],
+  no_aprobado: ['entregado', 'abandonado'],
+  reparado: ['entregado', 'abandonado']
+};
+
+export const listarSiguientes = (codigo, estadosorden) => estadosorden.filter(e => siguientes[codigo]?.includes(e.codigo));
+
+// ---------- Equipos ----------
+// Los del cliente que pueden volver a entrar: uno que sigue en el taller no se registra otra vez
+export function listarEquipos(cliente_id, ordenes, { equipos, tiposequipo, marcas }) {
+  const enTaller = ordenes.filter(o => ['pendiente', 'reparado'].includes(o.grupo)).map(o => o.equipo_id);
+  return equipos
+    .filter(e => e.activo && e.cliente_id === cliente_id && !enTaller.includes(e.equipo_id))
+    .map(e => ({ equipo_id: e.equipo_id, nombre: [nombreEquipo(e, tiposequipo, marcas), e.serie].filter(Boolean).join(' · ') }))
+    .reverse();
+}
+
+// ---------- Validación ----------
+export function revisarIngreso(datos) {
+  const errores = {};
+  if (!datos.cliente_id) errores.cliente = 'Busca y elige un cliente';
+  if (!datos.dano_reportado.trim()) errores.dano = 'Escribe la falla que indica el cliente';
+  return {
+    equipo: {
+      cliente_id: Number(datos.cliente_id),
+      tipo_equipo_id: Number(datos.tipo_equipo_id),
+      marca_id: Number(datos.marca_id) || null,
+      modelo: opcional(datos.modelo),
+      serie: opcional(datos.serie)
+    },
+    orden: {
+      dano_reportado: datos.dano_reportado.trim(),
+      accesorios: opcional(datos.accesorios),
+      observaciones: opcional(datos.observaciones)
+    },
+    errores
+  };
+}
+
+// Sin aprobación del cliente no hay reparación, y tampoco garantía
+export function revisarAvance({ codigo, diagnostico, costo }, orden) {
+  const { monto, error } = opcional(costo) ? revisarMonto(costo) : { monto: null, error: '' };
+  return {
+    orden: {
+      diagnostico: opcional(diagnostico),
+      costo_estimado: monto,
+      dias_garantia: codigo === 'no_aprobado' ? 0 : orden.dias_garantia
+    },
+    errores: { costo: error }
+  };
+}
+
+// ---------- Búsqueda ----------
 export const buscarOrdenes = (ordenes, texto) => ordenes.filter(o =>
   simplificar(`${o.numero} ${o.cliente} ${o.equipo}`).includes(simplificar(texto)));

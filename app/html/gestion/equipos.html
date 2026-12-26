@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f4f5">
+  <title>Equipos · Editronic</title>
+  <link rel="icon" href="../../assets/iconos/sello.svg">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+  <link rel="stylesheet" href="../../css/base/tokens.css">
+  <link rel="stylesheet" href="../../css/base/base.css">
+  <link rel="stylesheet" href="../../css/componentes/componentes.css">
+  <link rel="stylesheet" href="../../css/componentes/armazon.css">
+  <link rel="stylesheet" href="../../css/modulos/equipos.css">
+  <script type="module" src="../../js/vistas/equipos.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <aside class="lateral">
+    <div class="marca">
+      <img src="../../assets/iconos/sello.svg" alt="" width="40" height="40">
+      <p class="etiqueta"><strong>Editronic</strong><small>Gestión técnica y ventas</small></p>
+      <button id="compactar" class="redondo" type="button" aria-label="Menú completo" aria-expanded="true">
+        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#panel"/></svg>
+      </button>
+    </div>
+    <nav id="menu" class="menu" aria-label="Menú principal"></nav>
+    <p class="caja-lateral"></p>
+  </aside>
+
+  <main id="contenido" class="contenido" tabindex="-1">
+    <div class="barra">
+      <p class="marca-movil"><img src="../../assets/iconos/sello.svg" alt="" width="36" height="36"><strong>Editronic</strong></p>
+      <p class="sello-estado"><svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#nube"/></svg>Guardado</p>
+      <a class="enlace solo-laptop" href="#sin-internet">Registro sin internet</a>
+      <div class="usuario solo-laptop"></div>
+      <button class="salir redondo solo-laptop" type="button" aria-label="Cerrar sesión" title="Cerrar sesión">
+        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#salir"/></svg>
+      </button>
+    </div>
+
+    <header class="cabecera">
+      <div>
+        <h1>Equipos</h1>
+      </div>
+      <form id="buscador" class="campo buscador" role="search">
+        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#buscar"/></svg>
+        <input id="buscar" type="search" placeholder="Buscar equipo o cliente" aria-label="Buscar equipo o cliente" autocomplete="off" enterkeyhint="search">
+        <button class="redondo" type="reset" aria-label="Borrar búsqueda">
+          <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#cerrar"/></svg>
+        </button>
+      </form>
+      <button id="abrir-registro" class="boton boton-tecla" type="button">Registrar equipo</button>
+    </header>
+
+    <div class="panel">
+      <form id="filtro" class="formulario">
+        <fieldset class="opciones filtro">
+          <legend class="oculto">Estado</legend>
+          <label><input class="oculto" type="radio" name="grupo" value="" checked><span>Todos <span id="total-todos"></span></span></label>
+          <label><input class="oculto" type="radio" name="grupo" value="pendiente"><span>Pendientes <span id="total-pendientes"></span></span></label>
+          <label><input class="oculto" type="radio" name="grupo" value="reparado"><span>Listos <span id="total-listos"></span></span></label>
+          <label><input class="oculto" type="radio" name="grupo" value="entregado"><span>Entregados <span id="total-entregados"></span></span></label>
+        </fieldset>
+      </form>
+
+      <section class="tarjeta" aria-labelledby="titulo-ordenes">
+        <div class="tarjeta-titulo">
+          <h2 id="titulo-ordenes" aria-live="polite"></h2>
+        </div>
+        <table class="tabla ordenes" role="table" aria-labelledby="titulo-ordenes">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Orden</th>
+              <th role="columnheader" scope="col">Cliente</th>
+              <th role="columnheader" scope="col">Equipo</th>
+              <th role="columnheader" scope="col">Daño reportado</th>
+              <th role="columnheader" scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="ordenes" role="rowgroup"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <nav class="inferior" aria-label="Accesos principales">
+    <div id="accesos"></div>
+  </nav>
+
+  <dialog id="hoja" class="hoja" aria-labelledby="titulo-hoja">
+    <div class="tarjeta-titulo">
+      <h2 id="titulo-hoja">Más opciones</h2>
+      <button class="cerrar redondo" type="button" aria-label="Cerrar">
+        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#cerrar"/></svg>
+      </button>
+    </div>
+    <nav id="modulos" aria-label="Más opciones"></nav>
+    <div class="hoja-pie">
+      <div class="usuario"></div>
+      <button class="salir boton boton-claro" type="button">Cerrar sesión</button>
+    </div>
+  </dialog>
+
+  <dialog id="hoja-registro" class="hoja" aria-labelledby="titulo-registro">
+    <div class="tarjeta-titulo">
+      <h2 id="titulo-registro">Registrar equipo</h2>
+      <button class="cerrar redondo" type="button" aria-label="Cerrar">
+        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#cerrar"/></svg>
+      </button>
+    </div>
+    <form id="registro" class="formulario" novalidate>
+      <div>
+        <label for="cliente">Cliente</label>
+        <div class="campo">
+          <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#buscar"/></svg>
+          <input id="cliente" type="search" placeholder="Nombre, cédula o teléfono" autocomplete="off" enterkeyhint="next" aria-describedby="error-cliente" autofocus>
+        </div>
+        <fieldset id="coincidencias" class="opciones coincidencias" aria-label="Clientes encontrados" hidden></fieldset>
+        <p id="error-cliente" class="error" role="alert"></p>
+      </div>
+      <div id="anteriores">
+        <label for="equipo">Equipo</label>
+        <div class="campo">
+          <select id="equipo" name="equipo_id" aria-describedby="error-equipo"></select>
+          <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#abajo"/></svg>
+        </div>
+        <p id="error-equipo" class="error" role="alert"></p>
+      </div>
+      <div id="equipo-nuevo">
+        <fieldset id="tipos" class="opciones">
+          <legend>Tipo de equipo</legend>
+        </fieldset>
+        <div>
+          <label for="marca">Marca</label>
+          <div class="campo">
+            <select id="marca" name="marca_id" aria-describedby="error-marca"></select>
+            <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#abajo"/></svg>
+          </div>
+          <p id="error-marca" class="error" role="alert"></p>
+        </div>
+        <div>
+          <label for="modelo">Modelo (opcional)</label>
+          <div class="campo">
+            <input id="modelo" name="modelo" type="text" maxlength="120" placeholder="ProBook 450" autocomplete="off" enterkeyhint="next" aria-describedby="error-modelo">
+          </div>
+          <p id="error-modelo" class="error" role="alert"></p>
+        </div>
+        <div>
+          <label for="serie">Número de serie (opcional)</label>
+          <div class="campo">
+            <input id="serie" name="serie" type="text" maxlength="80" autocomplete="off" autocapitalize="characters" enterkeyhint="next" aria-describedby="error-serie">
+          </div>
+          <p id="error-serie" class="error" role="alert"></p>
+        </div>
+      </div>
+      <div>
+        <label for="dano">Daño reportado</label>
+        <div class="campo">
+          <textarea id="dano" name="dano_reportado" rows="2" placeholder="No enciende" aria-describedby="error-dano"></textarea>
+        </div>
+        <p id="error-dano" class="error" role="alert"></p>
+      </div>
+      <div>
+        <label for="accesorios">Accesorios (opcional)</label>
+        <div class="campo">
+          <input id="accesorios" name="accesorios" type="text" maxlength="250" placeholder="Cargador, funda" autocomplete="off" enterkeyhint="next" aria-describedby="error-accesorios">
+        </div>
+        <p id="error-accesorios" class="error" role="alert"></p>
+      </div>
+      <div>
+        <label for="observaciones">Estado físico y notas (opcional)</label>
+        <div class="campo">
+          <textarea id="observaciones" name="observaciones" rows="2" placeholder="Rayón en la tapa" aria-describedby="error-observaciones"></textarea>
+        </div>
+        <p id="error-observaciones" class="error" role="alert"></p>
+      </div>
+      <button class="boton boton-tecla" type="submit">Registrar</button>
+    </form>
+  </dialog>
+
+  <dialog id="hoja-orden" class="hoja" aria-labelledby="titulo-orden">
+    <div class="tarjeta-titulo">
+      <h2 id="titulo-orden"></h2>
+      <button class="cerrar redondo" type="button" aria-label="Cerrar">
+        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#cerrar"/></svg>
+      </button>
+    </div>
+    <dl id="datos-orden" class="datos"></dl>
+    <form id="avance" class="formulario" novalidate>
+      <fieldset id="estados" class="opciones"></fieldset>
+      <div>
+        <label for="diagnostico">Diagnóstico (opcional)</label>
+        <div class="campo">
+          <textarea id="diagnostico" name="diagnostico" rows="2" placeholder="Puerto de carga dañado" aria-describedby="error-diagnostico"></textarea>
+        </div>
+        <p id="error-diagnostico" class="error" role="alert"></p>
+      </div>
+      <div>
+        <label for="costo">Costo estimado (opcional)</label>
+        <div class="campo">
+          <input id="costo" name="costo" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" enterkeyhint="done" aria-describedby="error-costo">
+        </div>
+        <p id="error-costo" class="error" role="alert"></p>
+      </div>
+      <button class="boton boton-tecla" type="submit">Guardar</button>
+    </form>
+    <h3>Historial</h3>
+    <dl id="historial" class="datos"></dl>
+  </dialog>
+
+  <output id="aviso" class="aviso"></output>
+</body>
+</html>

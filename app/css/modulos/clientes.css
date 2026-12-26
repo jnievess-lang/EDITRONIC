@@ -1,0 +1,10 @@
+/* ---------- Clientes ---------- */
+.clientes td:first-child { font-size: var(--t-base); color: var(--tinta); overflow-wrap: anywhere; }
+.clientes td:nth-child(3) { overflow-wrap: anywhere; }
+.clientes small { display: block; }
+.clientes td:nth-child(4) { grid-area: 1 / 2; }
+
+@container (min-width: 640px) {
+  .clientes td:first-child { width: 34%; font-size: var(--t-chica); }
+  .clientes :is(th, td):last-child { padding-right: var(--e-l); }
+}

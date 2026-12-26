@@ -7,12 +7,11 @@ import * as taller from '../datos/equipos.js';
 import { acciones } from '../datos/menu.js';
 import { leerSesion } from '../datos/sesion.js';
 import { resumirCaja } from '../logica/caja.js';
-import { porcentaje, tiempoDesde } from '../logica/calculos.js';
+import { porcentaje } from '../logica/calculos.js';
 import { buscarOrdenes, listarOrdenes, resumirEquipos } from '../logica/equipos.js';
 import { irAEntrada, mostrarArmazon } from './armazon.js';
-import { $, chip, escapar, hacerRodante, icono, mostrarFilas, saldoCaja } from './piezas.js';
+import { $, activarBuscador, chip, escapar, filaOrden, hacerRodante, icono, mostrarFilas, saldoCaja } from './piezas.js';
 
-const buscador = $('#buscador');
 const ordenes = listarOrdenes({ ...catalogos, ...taller, clientes });
 
 // ---------- Contenido ----------
@@ -24,7 +23,7 @@ function mostrarIndicadores({ registrados, pendientes, listos, entregados }) {
     { icono: 'entregado', nombre: 'Entregados', total: entregados, tono: 'entregado' }
   ];
   $('#indicadores').innerHTML = indicadores.map(i => `
-    <a class="indicador" href="#equipos">
+    <a class="indicador" href="gestion/equipos.html${i.tono ? `?grupo=${i.tono}` : ''}">
       <span class="indicador-icono">${icono(i.icono)}</span>
       <span class="indicador-nombre">${i.nombre}</span>
       <span class="indicador-total">
@@ -46,7 +45,7 @@ function mostrarDestacado({ listos }) {
 
 function mostrarAcciones() {
   $('#acciones').innerHTML = acciones.map(a => `
-    <a class="accion" href="#${a.icono}">
+    <a class="accion" href="${a.pagina ?? `#${a.icono}`}">
       <span class="accion-icono">${icono(a.icono)}</span>
       <span><strong>${a.nombre}</strong><small>${a.detalle}</small></span>
       <span class="redondo">${icono('ir')}</span>
@@ -54,14 +53,8 @@ function mostrarAcciones() {
 }
 
 function mostrarOrdenes(lista, vacio) {
-  mostrarFilas('#ordenes', lista, o => `
-    <tr role="row">
-      <td role="cell"><a href="#equipos">${escapar(o.numero)}</a><small>${tiempoDesde(o.fecha_ingreso)}</small></td>
-      <td role="cell">${escapar(o.cliente)}</td>
-      <td role="cell">${escapar(o.equipo)}</td>
-      <td role="cell">${escapar(o.dano)}</td>
-      <td role="cell">${chip(o.grupo === 'pendiente' ? 'Pendiente' : escapar(o.estado), o.grupo ?? 'neutro')}</td>
-    </tr>`, `${vacio} <a class="enlace" href="#registrar">Registrar equipo</a>`);
+  mostrarFilas('#ordenes', lista, o => filaOrden(o, o.grupo === 'pendiente' ? 'Pendiente' : o.estado),
+    `${vacio} <a class="enlace" href="gestion/equipos.html#registrar">Registrar equipo</a>`);
 }
 
 function mostrarBusqueda() {
@@ -94,13 +87,7 @@ function mostrarFecha() {
 }
 
 // ---------- Eventos ----------
-buscador.addEventListener('input', mostrarBusqueda);
-buscador.addEventListener('submit', evento => evento.preventDefault());
-// El formulario se vacía justo después de este evento
-buscador.addEventListener('reset', () => setTimeout(() => {
-  mostrarBusqueda();
-  $('#buscar').focus();
-}));
+activarBuscador(mostrarBusqueda);
 
 // ---------- Inicio ----------
 function mostrarInicio() {
