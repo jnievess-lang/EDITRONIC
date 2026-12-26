@@ -41,15 +41,6 @@
 .vacio { justify-content: end; margin-top: 0; background: var(--superficie); color: var(--tinta); }
 .vacio::before, .vacio::after { content: none; }
 
-/* ---------- Órdenes ---------- */
-.ordenes td:nth-child(1) a { font-weight: 500; }
-.ordenes td:nth-child(1) small { margin-left: var(--e-xs); }
-/* El enlace del número cubre toda la fila */
-.ordenes td a:not(.enlace)::after { content: ''; position: absolute; inset: 0; }
-.ordenes tr:active, .ordenes tr:active td { background: var(--superficie-2); }
-.ordenes td:nth-child(5) { grid-area: 1 / 2; }
-.ordenes td:nth-child(2) { font-size: var(--t-base); font-weight: 500; color: var(--tinta); }
-
 /* ---------- Tablet ---------- */
 @container (min-width: 640px) {
   .indicador { grid-template: auto auto / auto 1fr; align-content: center; gap: 2px var(--e-s); padding: var(--e-xs); border-radius: var(--r-max); }
@@ -64,11 +55,6 @@
   .destacado { flex-direction: row-reverse; align-items: center; background-size: 100% 160%; background-position: 0 100%; }
   .destacado .redondo { align-self: center; }
   .destacado p { max-width: none; }
-
-  .ordenes td:nth-child(1):not(:only-child) { white-space: nowrap; }
-  .ordenes td:nth-child(1) small { display: block; margin: 0; }
-  .ordenes td:nth-child(2) { width: 23%; font-size: var(--t-chica); }
-  .ordenes td:nth-child(4) { width: 26%; }
 }
 
 /* ---------- Laptop ---------- */
@@ -83,5 +69,4 @@
   .accion:hover .redondo { background: var(--tinta); color: var(--inversa); }
   .destacado:hover .redondo { background: var(--superficie); color: var(--tinta); }
   .indicador:hover .indicador-icono { background: var(--linea); color: var(--tinta); }
-  .ordenes tr:hover td { background: var(--superficie-2); }
 }

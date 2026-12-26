@@ -1,9 +1,11 @@
 // Editronic · Clientes de ejemplo
 
-import { hace } from './fechas.js';
+import { ahora, hace } from './fechas.js';
+import { guardar, leerGuardado } from './guardado.js';
+import { nuevoUuid, siguienteId } from './identificadores.js';
 
 // Personas y empresas inventadas
-export const clientes = [
+export const clientes = leerGuardado('clientes').clientes ?? [
   { cliente_id: 1, uuid: '60ed794d-48f0-4177-8396-6e0ca71f6bdf', tipo_identificacion_id: 1, identificacion: '0000000001', razon_social: 'María Cedeño', telefono: '0900000001', correo: 'maria.cedeno@correo.test', direccion: 'Quevedo', tarifa_id: 1, activo: true, fecha_creacion: hace(0, '10:10') },
   { cliente_id: 2, uuid: '99574120-75c4-4656-ae16-02a75e87f476', tipo_identificacion_id: 1, identificacion: '0000000002', razon_social: 'Jorge Macías', telefono: '0900000002', correo: null, direccion: 'Quevedo', tarifa_id: 1, activo: true, fecha_creacion: hace(0, '08:55') },
   { cliente_id: 3, uuid: 'd00709eb-ad89-42cf-8f28-f065f0380373', tipo_identificacion_id: 2, identificacion: '0000000003001', razon_social: 'Comercial Quevedo', telefono: '0900000003', correo: 'comercial@correo.test', direccion: 'Quevedo', tarifa_id: 3, activo: true, fecha_creacion: hace(200, '09:00') },
@@ -17,3 +19,19 @@ export const clientes = [
   { cliente_id: 11, uuid: '4a1dd8ee-675e-4a38-b83f-18285b7aad3d', tipo_identificacion_id: 2, identificacion: '0000000011001', razon_social: 'Papelería El Lápiz Rojo', telefono: '0900000011', correo: 'lapizrojo@correo.test', direccion: 'Quevedo', tarifa_id: 1, activo: true, fecha_creacion: hace(200, '11:00') },
   { cliente_id: 12, uuid: 'f4f440fb-7cf7-4583-9b03-453ce1f91271', tipo_identificacion_id: 2, identificacion: '0000000012001', razon_social: 'Cooperativa Horizonte', telefono: '0900000012', correo: 'horizonte@correo.test', direccion: 'Quevedo', tarifa_id: 3, activo: true, fecha_creacion: hace(200, '11:20') }
 ];
+
+const guardarClientes = () => guardar('clientes', { clientes });
+
+// ---------- Cambios ----------
+export function agregarCliente(datos) {
+  const cliente = { cliente_id: siguienteId(clientes, 'cliente_id'), uuid: nuevoUuid(), ...datos, activo: true, fecha_creacion: ahora() };
+  clientes.push(cliente);
+  guardarClientes();
+  return cliente;
+}
+
+export function editarCliente(cliente, datos) {
+  Object.assign(cliente, datos);
+  guardarClientes();
+  return cliente;
+}

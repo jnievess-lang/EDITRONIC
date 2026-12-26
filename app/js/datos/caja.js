@@ -1,10 +1,10 @@
 // Editronic · Caja de ejemplo
 
 import { ahora, hace } from './fechas.js';
+import { guardar, leerGuardado } from './guardado.js';
 import { nuevoUuid, siguienteId } from './identificadores.js';
 
-// Lo que se registra dura hasta cerrar la pestaña, para verlo también en las otras pantallas
-const guardado = JSON.parse(globalThis.sessionStorage?.getItem('caja') ?? '{}');
+const guardado = leerGuardado('caja');
 
 // Montos en centavos para evitar errores con decimales. La caja está abierta si una sesión no tiene fecha de cierre.
 export const sesionescaja = guardado.sesionescaja ?? [
@@ -28,20 +28,20 @@ export const movimientoscaja = guardado.movimientoscaja ?? [
   { movimiento_caja_id: 12, sesion_caja_id: 3, tipo: 'ingreso', metodo_pago_id: 1, monto: 34450, concepto: 'Venta de impresora', factura_id: null, compra_id: null, fecha_hora: hace(0, '09:35'), usuario_id: 1 }
 ];
 
-const guardar = () => sessionStorage.setItem('caja', JSON.stringify({ sesionescaja, movimientoscaja }));
+const guardarCaja = () => guardar('caja', { sesionescaja, movimientoscaja });
 
 // ---------- Cambios ----------
 export function abrirCaja({ base_inicial, usuario_id }) {
   sesionescaja.push({ sesion_caja_id: siguienteId(sesionescaja, 'sesion_caja_id'), uuid: nuevoUuid(), usuario_apertura_id: usuario_id, fecha_apertura: ahora(), base_inicial, usuario_cierre_id: null, fecha_cierre: null, monto_contado_cierre: null });
-  guardar();
+  guardarCaja();
 }
 
 export function cerrarCaja(sesion, { monto_contado_cierre, usuario_id }) {
   Object.assign(sesion, { usuario_cierre_id: usuario_id, fecha_cierre: ahora(), monto_contado_cierre });
-  guardar();
+  guardarCaja();
 }
 
 export function agregarMovimiento({ sesion_caja_id, tipo, metodo_pago_id, monto, concepto, usuario_id }) {
   movimientoscaja.push({ movimiento_caja_id: siguienteId(movimientoscaja, 'movimiento_caja_id'), sesion_caja_id, tipo, metodo_pago_id, monto, concepto, factura_id: null, compra_id: null, fecha_hora: ahora(), usuario_id });
-  guardar();
+  guardarCaja();
 }

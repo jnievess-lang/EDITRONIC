@@ -4,12 +4,42 @@ import { movimientoscaja, sesionescaja } from '../datos/caja.js';
 import * as catalogos from '../datos/catalogos.js';
 import { clientes } from '../datos/clientes.js';
 import * as taller from '../datos/equipos.js';
+import { ahora, hace } from '../datos/fechas.js';
 import { nuevoUuid, siguienteId } from '../datos/identificadores.js';
 import { usuarios as empleados } from '../datos/usuarios.js';
 import { buscarAbierta, efectivoEsperado, listarCierres, listarMovimientos, resumirCaja, resumirMetodos, revisarMonto, revisarMovimiento } from './caja.js';
-import { dinero, hora, leerMonto, porcentaje, sumar, tiempoDesde } from './calculos.js';
+import { cantidad, dinero, hora, leerMonto, opcional, porcentaje, sumar, tiempoDesde } from './calculos.js';
+import { buscarClientes, listarClientes, revisarCliente } from './clientes.js';
 import { revisarEntrada } from './entrada.js';
-import { buscarOrdenes, listarOrdenes, resumirEquipos } from './equipos.js';
+import { buscarOrdenes, listarEquipos, listarHistorial, listarOrdenes, listarSiguientes, resumirEquipos, revisarAvance, revisarIngreso } from './equipos.js';
+
+// ---------- Clientes ----------
+const { tarifas, tiposidentificacion } = catalogos;
+const personas = listarClientes(clientes, tiposidentificacion, tarifas);
+const nombres = texto => buscarClientes(personas, texto).map(c => c.razon_social);
+const persona = { tipo_identificacion_id: '1', identificacion: ' 0000000099 ', razon_social: ' Rosa Vélez ', telefono: '', correo: ' ', direccion: '', tarifa_id: '1' };
+const erroresCliente = (cambios, editado) => revisarCliente({ ...persona, ...cambios }, clientes, tiposidentificacion, editado).errores;
+
+assert.equal(personas.length, clientes.length);
+assert.deepEqual(personas.slice(0, 2).map(c => c.razon_social), ['Andrés Vera', 'Comercial Quevedo']);
+assert.deepEqual([personas[0].documento, personas[0].tarifa], ['Cédula 0000000005', 'Técnico']);
+assert.deepEqual(listarClientes([{ ...clientes[0], activo: false }], tiposidentificacion, tarifas), []);
+assert.deepEqual(nombres('CEDENO'), ['María Cedeño']);
+assert.deepEqual(nombres('0900000002'), ['Jorge Macías']);
+assert.deepEqual(nombres('nadie'), []);
+assert.equal(nombres('').length, personas.length);
+
+assert.deepEqual(revisarCliente(persona, clientes, tiposidentificacion), {
+  cliente: { tipo_identificacion_id: 1, identificacion: '0000000099', razon_social: 'Rosa Vélez', telefono: null, correo: null, direccion: null, tarifa_id: 1 },
+  errores: {}
+});
+assert.deepEqual(Object.keys(erroresCliente({ identificacion: '', razon_social: ' ', telefono: 'abc', correo: 'ana@' })), ['identificacion', 'nombre', 'telefono', 'correo']);
+assert.equal(erroresCliente({ identificacion: '000000009' }).identificacion, 'La cédula tiene 10 números');
+assert.equal(erroresCliente({ tipo_identificacion_id: '2' }).identificacion, 'El RUC tiene 13 números');
+assert.deepEqual(erroresCliente({ tipo_identificacion_id: '3', identificacion: 'AB12345' }), {});
+assert.deepEqual(erroresCliente({ telefono: '+593 99 123 4567', correo: 'ana@correo.test' }), {});
+assert.equal(erroresCliente({ identificacion: '0000000001' }).identificacion, 'Ya está registrada: María Cedeño');
+assert.deepEqual(erroresCliente({ identificacion: '0000000001' }, clientes[0]), {});
 
 // ---------- Equipos ----------
 const bd = { ...catalogos, ...taller, clientes };
@@ -39,6 +69,34 @@ assert.deepEqual(resumirEquipos(conEstado(9)), { registrados: 165, pendientes: 1
 const sinHistorial = listarOrdenes({ ...bd, historialestadosorden: [] });
 assert.equal(sinHistorial[0].estado, 'Recibido');
 assert.equal(resumirEquipos(sinHistorial).pendientes, 166);
+
+// El historial va del ingreso al estado actual
+assert.deepEqual(listarHistorial({ orden_reparacion_id: 162 }, taller.historialestadosorden, catalogos.estadosorden).map(h => h.estado), ['Recibido', 'Reparado', 'Entregado']);
+assert.deepEqual(listarHistorial({ orden_reparacion_id: 999 }, taller.historialestadosorden, catalogos.estadosorden), []);
+
+const pasos = codigo => listarSiguientes(codigo, catalogos.estadosorden).map(e => e.codigo);
+assert.deepEqual(pasos('reparado'), ['entregado', 'abandonado']);
+assert.ok(!pasos('recibido').includes('entregado'));
+assert.ok(catalogos.estadosorden.every(e => e.es_final === (pasos(e.codigo).length === 0)));
+
+// El equipo 162 ya se entregó y puede volver; el 166 sigue en el taller
+assert.deepEqual(listarEquipos(5, ordenes, bd), [{ equipo_id: 162, nombre: 'Laptop Lenovo IdeaPad 3' }]);
+assert.deepEqual(listarEquipos(1, ordenes, bd), []);
+assert.deepEqual(listarEquipos(1, conEstado(9), bd).map(e => e.equipo_id), [166]);
+
+const ingreso = { cliente_id: '1', tipo_equipo_id: '1', marca_id: '', modelo: ' ', serie: ' X1 ', dano_reportado: ' No enciende ', accesorios: '', observaciones: '' };
+assert.deepEqual(revisarIngreso(ingreso), {
+  equipo: { cliente_id: 1, tipo_equipo_id: 1, marca_id: null, modelo: null, serie: 'X1' },
+  orden: { dano_reportado: 'No enciende', accesorios: null, observaciones: null },
+  errores: {}
+});
+assert.deepEqual(Object.keys(revisarIngreso({ ...ingreso, cliente_id: undefined, dano_reportado: ' ' }).errores), ['cliente', 'dano']);
+
+const avance = (codigo, costo) => revisarAvance({ codigo, diagnostico: ' ', costo }, { dias_garantia: 90 });
+assert.deepEqual(avance('en_diagnostico', '45,50').orden, { diagnostico: null, costo_estimado: 4550, dias_garantia: 90 });
+assert.deepEqual(avance('no_aprobado', '').orden, { diagnostico: null, costo_estimado: null, dias_garantia: 0 });
+assert.equal(avance('reparado', '0').errores.costo, '');
+assert.notEqual(avance('reparado', 'mucho').errores.costo, '');
 
 // ---------- Identificadores ----------
 assert.equal(siguienteId([], 'id'), 1);
@@ -73,7 +131,14 @@ assert.notEqual(revisarMonto('').error, '');
 assert.deepEqual(Object.keys(revisarMovimiento({ monto: '0', concepto: ' ' }).errores), ['monto', 'concepto']);
 assert.deepEqual(revisarMovimiento({ monto: '5', concepto: ' Taxi ' }), { monto: 500, concepto: 'Taxi', errores: {} });
 
+// ---------- Textos ----------
+assert.deepEqual([0, 1, 2].map(n => cantidad(n, 'equipo')), ['0 equipos', '1 equipo', '2 equipos']);
+assert.deepEqual([' a ', ' ', ''].map(opcional), ['a', null, null]);
+
 // ---------- Fechas ----------
+assert.ok(hace(0, '23:59') <= ahora());
+assert.match(hace(1, '09:30'), /T09:30:00-05:00$/);
+
 const medianoche = Date.parse('2026-12-25T00:10:00-05:00');
 assert.equal(tiempoDesde('2026-12-25T00:05:00-05:00', medianoche), 'Hoy');
 assert.equal(tiempoDesde('2026-12-24T23:50:00-05:00', medianoche), 'Ayer');

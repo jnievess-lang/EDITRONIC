@@ -2,6 +2,15 @@
 
 export const sumar = (lista, campo) => lista.reduce((suma, item) => suma + item[campo], 0);
 
+// Cuenta con su nombre: 1 = "1 cliente", 12 = "12 clientes"
+export const cantidad = (total, nombre) => `${total} ${nombre}${total === 1 ? '' : 's'}`;
+
+// Un campo que se deja en blanco se guarda como null
+export const opcional = texto => texto.trim() || null;
+
+// Sin tildes ni mayúsculas: «cedeno» encuentra a «Cedeño»
+export const simplificar = texto => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
 export const porcentaje = (parte, total) => total ? Math.round(parte / total * 100) + ' %' : '0 %';
 
 // Convierte centavos a texto en dólares: 334450 = "$3.344,50"

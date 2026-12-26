@@ -121,7 +121,8 @@ Los módulos que no aparecen siguen las mismas reglas con las columnas de [entid
 
 - `usuarios` lleva `clave` en lugar de `hash_contrasena`, solo durante el avance.
 - Los movimientos de caja llevan `concepto` y no `factura_id`, hasta que exista `facturas.js`.
-- Lo que se registra en Caja se guarda en `sessionStorage` y dura hasta cerrar la pestaña. Los cambios se hacen con las funciones de `caja.js` (`abrirCaja`, `cerrarCaja`, `agregarMovimiento`), no editando los arrays desde la vista.
+- Lo que se registra en Clientes, Equipos y Caja se guarda en `sessionStorage` con `guardado.js` y dura hasta cerrar la pestaña. Los cambios se hacen con las funciones de cada archivo (`agregarCliente`, `agregarOrden`, `cerrarCaja`), no editando los arrays desde la vista.
+- `agregarOrden` crea la orden con su primer estado, «Recibido», y copia `dias_garantia` del tipo de equipo. El número sale del id hasta que exista `secuencias`.
 - Una fila nueva toma su id de `siguienteId` y su uuid de `nuevoUuid`. Contar las filas no sirve: los id del historial tienen saltos.
 - Las órdenes 1 a 159 son relleno generado al inicio de `equipos.js`, para que el panel cuente 166 de verdad.
 - Los demás archivos se crean con su pantalla.

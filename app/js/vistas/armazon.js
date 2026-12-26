@@ -4,12 +4,11 @@ import { movimientoscaja, sesionescaja } from '../datos/caja.js';
 import { accesos, menu } from '../datos/menu.js';
 import { cerrarSesion, leerSesion } from '../datos/sesion.js';
 import { resumirCaja } from '../logica/caja.js';
-import { $, escapar, icono } from './piezas.js';
+import { $, escapar, icono, paginas } from './piezas.js';
 
 const hoja = $('#hoja');
 const aviso = $('#aviso');
 const compactar = $('#compactar');
-const paginas = new URL('../../html/', import.meta.url);
 
 // ---------- Navegación ----------
 function mostrarMenu(activo) {
@@ -78,6 +77,11 @@ document.addEventListener('click', evento => {
   evento.preventDefault();
   hoja.close();
   avisar('Esta pantalla aún no está lista');
+});
+
+// Con el botón Atrás, el navegador puede mostrar la pantalla como estaba antes de los cambios
+addEventListener('pageshow', evento => {
+  if (evento.persisted) location.reload();
 });
 
 // ---------- Inicio ----------
