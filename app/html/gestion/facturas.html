@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f4f5">
+  <title>Facturas · Editronic</title>
+  <link rel="icon" href="../../assets/iconos/sello.svg">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+  <link rel="stylesheet" href="../../css/base/tokens.css">
+  <link rel="stylesheet" href="../../css/base/base.css">
+  <link rel="stylesheet" href="../../css/componentes/componentes.css">
+  <link rel="stylesheet" href="../../css/componentes/armazon.css">
+  <link rel="stylesheet" href="../../css/modulos/facturas.css">
+  <script type="module" src="../../js/vistas/facturas.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <aside class="lateral">
+    <div class="marca">
+      <img src="../../assets/iconos/sello.svg" alt="" width="40" height="40">
+      <p class="etiqueta"><strong>Editronic</strong><small>Gestión técnica y ventas</small></p>
+      <button id="compactar" class="redondo" type="button" aria-label="Menú completo" aria-expanded="true">
+        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#panel"/></svg>
+      </button>
+    </div>
+    <nav id="menu" class="menu" aria-label="Menú principal"></nav>
+    <p class="caja-lateral"></p>
+  </aside>
+
+  <main id="contenido" class="contenido" tabindex="-1">
+    <div class="barra">
+      <p class="marca-movil"><img src="../../assets/iconos/sello.svg" alt="" width="36" height="36"><strong>Editronic</strong></p>
+      <p class="sello-estado"><svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#nube"/></svg>Guardado</p>
+      <a class="enlace solo-laptop" href="#sin-internet">Registro sin internet</a>
+      <div class="usuario solo-laptop"></div>
+      <button class="salir redondo solo-laptop" type="button" aria-label="Cerrar sesión" title="Cerrar sesión">
+        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#salir"/></svg>
+      </button>
+    </div>
+
+    <header class="cabecera">
+      <div>
+        <h1>Facturas</h1>
+      </div>
+      <form id="buscador" class="campo buscador" role="search">
+        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#buscar"/></svg>
+        <input id="buscar" type="search" placeholder="Buscar factura o cliente" aria-label="Buscar factura o cliente" autocomplete="off" enterkeyhint="search">
+        <button class="redondo" type="reset" aria-label="Borrar búsqueda">
+          <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#cerrar"/></svg>
+        </button>
+      </form>
+    </header>
+
+    <div class="panel">
+      <form id="filtro" class="formulario">
+        <fieldset class="opciones filtro">
+          <legend class="oculto">Estado</legend>
+          <label><input class="oculto" type="radio" name="grupo" value="" checked><span>Todas <span id="total-todas"></span></span></label>
+          <label><input class="oculto" type="radio" name="grupo" value="pendiente"><span>Con saldo <span id="total-pendientes"></span></span></label>
+          <label><input class="oculto" type="radio" name="grupo" value="pagada"><span>Pagadas <span id="total-pagadas"></span></span></label>
+          <label><input class="oculto" type="radio" name="grupo" value="anulada"><span>Anuladas <span id="total-anuladas"></span></span></label>
+        </fieldset>
+      </form>
+
+      <section class="tarjeta" aria-labelledby="titulo-facturas">
+        <div class="tarjeta-titulo">
+          <h2 id="titulo-facturas" aria-live="polite"></h2>
+        </div>
+        <table class="tabla ordenes facturas" role="table" aria-labelledby="titulo-facturas">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Factura</th>
+              <th role="columnheader" scope="col">Cliente</th>
+              <th role="columnheader" scope="col">Total</th>
+              <th role="columnheader" scope="col">Saldo</th>
+              <th role="columnheader" scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="facturas" role="rowgroup"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <nav class="inferior" aria-label="Accesos principales">
+    <div id="accesos"></div>
+  </nav>
+
+  <dialog id="hoja" class="hoja" aria-labelledby="titulo-hoja">
+    <div class="tarjeta-titulo">
+      <h2 id="titulo-hoja">Más opciones</h2>
+      <button class="cerrar redondo" type="button" aria-label="Cerrar">
+        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#cerrar"/></svg>
+      </button>
+    </div>
+    <nav id="modulos" aria-label="Más opciones"></nav>
+    <div class="hoja-pie">
+      <div class="usuario"></div>
+      <button class="salir boton boton-claro" type="button">Cerrar sesión</button>
+    </div>
+  </dialog>
+
+  <dialog id="hoja-factura" class="hoja" aria-labelledby="titulo-factura">
+    <div class="tarjeta-titulo">
+      <h2 id="titulo-factura"></h2>
+      <button class="cerrar redondo" type="button" aria-label="Cerrar">
+        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#cerrar"/></svg>
+      </button>
+    </div>
+    <dl id="datos-factura" class="datos"></dl>
+    <p id="sin-caja" class="si-cerrada">Para abonar o anular, <a class="enlace" href="../caja.html">abre la caja</a></p>
+    <form id="abono" class="formulario si-abierta" novalidate>
+      <div>
+        <label for="monto">Abonar</label>
+        <div class="campo">
+          <input id="monto" name="monto" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" enterkeyhint="done" aria-describedby="error-monto">
+        </div>
+        <p id="error-monto" class="error" role="alert"></p>
+      </div>
+      <fieldset id="metodos" class="opciones">
+        <legend>Método de pago</legend>
+      </fieldset>
+      <button class="boton boton-tecla" type="submit">Registrar abono</button>
+    </form>
+    <h3>Productos</h3>
+    <dl id="detalle" class="datos importes"></dl>
+    <h3>Pagos</h3>
+    <dl id="pagos" class="datos importes"></dl>
+    <details id="anular" class="si-abierta">
+      <summary class="boton boton-claro">Anular factura</summary>
+      <form id="anulacion" class="formulario anulacion" novalidate>
+        <p id="devolucion"></p>
+        <div>
+          <label for="motivo">Motivo</label>
+          <div class="campo">
+            <input id="motivo" name="motivo" type="text" maxlength="250" placeholder="Cliente equivocado" autocomplete="off" enterkeyhint="done" aria-describedby="error-motivo devolucion">
+          </div>
+          <p id="error-motivo" class="error" role="alert"></p>
+        </div>
+        <button class="boton boton-claro" type="submit">Confirmar anulación</button>
+      </form>
+    </details>
+  </dialog>
+
+  <output id="aviso" class="aviso"></output>
+</body>
+</html>

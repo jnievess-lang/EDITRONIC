@@ -13,7 +13,7 @@ EDITRONIC/
    │  └─ sistema/         empleados, configuracion
    ├─ css/
    │  ├─ base/            tokens y estilos globales
-   │  ├─ componentes/     botón, chip, tarjeta, tabla, formulario, opciones, menú
+   │  ├─ componentes/     botón, chip, tarjeta, tabla, formulario, opciones, datos, menú
    │  └─ modulos/         lo exclusivo de una página
    ├─ js/
    │  ├─ datos/           arrays temporales
@@ -41,14 +41,14 @@ Lo que comparten varias pantallas:
 
 | Archivo | Contiene |
 |---|---|
-| `js/vistas/piezas.js` | `$`, `paginas`, `escapar`, `icono`, `chip`, `opcion`, `saldoCaja`, `filaOrden`, `activarBuscador`, `mostrarFilas`, `mostrarErrores`, `hacerRodante` |
+| `js/vistas/piezas.js` | `$`, `paginas`, `escapar`, `icono`, `chip`, `opcion`, `dato`, `saldoCaja`, `filaOrden`, `activarBuscador`, `mostrarFilas`, `mostrarMetodos`, `mostrarCoincidencias`, `mostrarErrores`, `hacerRodante` |
 | `js/vistas/armazon.js` | menú, usuario, avisos (`avisar`), hojas y cerrar sesión |
 | `js/logica/calculos.js` | `sumar`, `cantidad`, `opcional`, `simplificar`, `porcentaje`, `dinero`, `leerMonto`, `hora`, `tiempoDesde` |
 | `js/datos/sesion.js` | abrir, leer y cerrar la sesión |
 | `js/datos/catalogos.js` | marcas, estados, métodos de pago y otras listas cortas |
 | `js/datos/fechas.js` | `hace`, para fechas de ejemplo contadas desde hoy, y `ahora` |
 | `js/datos/guardado.js` | `leerGuardado` y `guardar`, para conservar lo registrado hasta cerrar la pestaña |
-| `js/datos/identificadores.js` | `siguienteId` y `nuevoUuid`, para las filas nuevas |
+| `js/datos/identificadores.js` | `siguienteId`, `nuevoUuid` y `numeroDocumento`, para las filas nuevas |
 
 Una pantalla interna empieza revisando `leerSesion()`, como hace `js/vistas/inicio.js`.
 

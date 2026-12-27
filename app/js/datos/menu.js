@@ -9,8 +9,8 @@ export const menu = [
   { grupo: 'Gestión', modulos: [
     { id: 'clientes', nombre: 'Clientes', pagina: 'gestion/clientes.html' },
     { id: 'equipos', nombre: 'Equipos', pagina: 'gestion/equipos.html' },
-    { id: 'ventas', nombre: 'Ventas' },
-    { id: 'facturas', nombre: 'Facturas' }
+    { id: 'ventas', nombre: 'Ventas', pagina: 'gestion/ventas.html' },
+    { id: 'facturas', nombre: 'Facturas', pagina: 'gestion/facturas.html' }
   ] },
   { grupo: 'Inventario', modulos: [
     { id: 'productos', nombre: 'Productos' },
@@ -32,7 +32,7 @@ export const menu = [
 export const accesos = ['inicio', 'equipos', 'ventas', 'caja'];
 
 export const acciones = [
-  { icono: 'ventas', nombre: 'Vender y cobrar', detalle: 'Nueva venta' },
+  { icono: 'ventas', nombre: 'Vender y cobrar', detalle: 'Nueva venta', pagina: 'gestion/ventas.html' },
   { icono: 'entregado', nombre: 'Entregar equipo', detalle: 'Retiro del cliente', pagina: 'gestion/equipos.html?grupo=reparado' },
   { icono: 'cliente-nuevo', nombre: 'Nuevo cliente', detalle: 'Persona o empresa', pagina: 'gestion/clientes.html#nuevo' },
   { icono: 'inventario', nombre: 'Inventario', detalle: 'Ver existencias' }

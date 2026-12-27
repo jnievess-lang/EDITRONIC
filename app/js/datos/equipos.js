@@ -3,7 +3,7 @@
 import { estadosorden, tiposequipo } from './catalogos.js';
 import { ahora, hace } from './fechas.js';
 import { guardar, leerGuardado } from './guardado.js';
-import { nuevoUuid, siguienteId } from './identificadores.js';
+import { nuevoUuid, numeroDocumento, siguienteId } from './identificadores.js';
 
 const guardado = leerGuardado('equipos');
 
@@ -18,8 +18,6 @@ const modelos = [
   { tipo_equipo_id: 1, marca_id: 6, modelo: 'Latitude 3420', dano: 'Cambio de batería' }
 ];
 
-const numeroOrden = id => `OR-${String(id).padStart(6, '0')}`;
-
 const anteriores = Array.from({ length: 159 }, (_, i) => {
   const id = i + 1;
   const { dano, ...modelo } = modelos[id % modelos.length];
@@ -33,7 +31,7 @@ const anteriores = Array.from({ length: 159 }, (_, i) => {
   if (id <= 58) historial.push(registro(200 + id, id <= 50 ? 7 : 6, hace(168 - id, '16:00')));
   return {
     equipo: { equipo_id: id, uuid, cliente_id, ...modelo, serie: null, activo: true, fecha_creacion: fecha },
-    orden: { orden_reparacion_id: id, uuid, numero: numeroOrden(id), equipo_id: id, cliente_id, tecnico_id: null, dano_reportado: dano, accesorios: null, observaciones: null, diagnostico: null, costo_estimado: null, fecha_ingreso: fecha, fecha_entrega_estimada: null, dias_garantia: 90, orden_garantia_id: null, pdf_ingreso_archivo_id: null, usuario_id: 1 },
+    orden: { orden_reparacion_id: id, uuid, numero: numeroDocumento('OR-', id), equipo_id: id, cliente_id, tecnico_id: null, dano_reportado: dano, accesorios: null, observaciones: null, diagnostico: null, costo_estimado: null, fecha_ingreso: fecha, fecha_entrega_estimada: null, dias_garantia: 90, orden_garantia_id: null, pdf_ingreso_archivo_id: null, usuario_id: 1 },
     historial
   };
 });
@@ -98,7 +96,7 @@ export function agregarEstado({ orden_reparacion_id, codigo, usuario_id }) {
 export function agregarOrden({ equipo, dano_reportado, accesorios, observaciones, usuario_id }) {
   const orden_reparacion_id = siguienteId(ordenesreparacion, 'orden_reparacion_id');
   const { dias_garantia } = tiposequipo.find(t => t.tipo_equipo_id === equipo.tipo_equipo_id);
-  const orden = { orden_reparacion_id, uuid: nuevoUuid(), numero: numeroOrden(orden_reparacion_id), equipo_id: equipo.equipo_id, cliente_id: equipo.cliente_id, tecnico_id: null, dano_reportado, accesorios, observaciones, diagnostico: null, costo_estimado: null, fecha_ingreso: ahora(), fecha_entrega_estimada: null, dias_garantia, orden_garantia_id: null, pdf_ingreso_archivo_id: null, usuario_id };
+  const orden = { orden_reparacion_id, uuid: nuevoUuid(), numero: numeroDocumento('OR-', orden_reparacion_id), equipo_id: equipo.equipo_id, cliente_id: equipo.cliente_id, tecnico_id: null, dano_reportado, accesorios, observaciones, diagnostico: null, costo_estimado: null, fecha_ingreso: ahora(), fecha_entrega_estimada: null, dias_garantia, orden_garantia_id: null, pdf_ingreso_archivo_id: null, usuario_id };
   ordenesreparacion.push(orden);
   agregarEstado({ orden_reparacion_id, codigo: 'recibido', usuario_id });
   return orden;

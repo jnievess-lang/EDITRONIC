@@ -1,6 +1,6 @@
 // Editronic · Equipos y órdenes
 
-import { revisarMonto } from './caja.js';
+import { revisarMonto, revisarMontoPositivo } from './caja.js';
 import { opcional, simplificar } from './calculos.js';
 
 // ---------- Órdenes ----------
@@ -23,12 +23,12 @@ const nombreEquipo = (equipo, tiposequipo, marcas) => [
 
 export function listarOrdenes({ ordenesreparacion, historialestadosorden, estadosorden, equipos, tiposequipo, marcas, clientes }) {
   const inicial = { estado_orden_id: estadosorden.find(e => e.codigo === 'recibido').estado_orden_id, fecha_hora: '' };
+  const noAprobado = estadosorden.find(e => e.codigo === 'no_aprobado').estado_orden_id;
   return ordenesreparacion.map(o => {
     const equipo = equipos.find(e => e.equipo_id === o.equipo_id);
     const cliente = clientes.find(c => c.cliente_id === o.cliente_id);
-    const ultimo = historialestadosorden
-      .filter(h => h.orden_reparacion_id === o.orden_reparacion_id)
-      .reduce((a, b) => b.fecha_hora >= a.fecha_hora ? b : a, inicial);
+    const registros = historialestadosorden.filter(h => h.orden_reparacion_id === o.orden_reparacion_id);
+    const ultimo = registros.reduce((a, b) => b.fecha_hora >= a.fecha_hora ? b : a, inicial);
     const estado = estadosorden.find(e => e.estado_orden_id === ultimo.estado_orden_id);
     return {
       ...o,
@@ -38,7 +38,8 @@ export function listarOrdenes({ ordenesreparacion, historialestadosorden, estado
       serie: equipo.serie,
       codigo: estado.codigo,
       estado: estado.nombre,
-      grupo: grupos[estado.codigo]
+      grupo: grupos[estado.codigo],
+      aprobada: !registros.some(h => h.estado_orden_id === noAprobado)
     };
   }).sort((a, b) => b.fecha_ingreso.localeCompare(a.fecha_ingreso) || b.orden_reparacion_id - a.orden_reparacion_id);
 }
@@ -67,6 +68,17 @@ const siguientes = {
 };
 
 export const listarSiguientes = (codigo, estadosorden) => estadosorden.filter(e => siguientes[codigo]?.includes(e.codigo));
+
+// ---------- Cobro ----------
+// Una orden terminada se cobra una vez. Ya entregada, su costo no se puede cambiar: sin él no hay qué cobrar
+export const porCobrar = ({ grupo, aprobada, costo_estimado }, factura) => !factura
+  && (grupo === 'reparado' || grupo === 'entregado' && (!aprobada || costo_estimado > 0));
+
+// Quien no aprobó la reparación paga solo el diagnóstico
+export function cobroOrden({ orden_reparacion_id, aprobada, costo_estimado }, productos) {
+  const { producto_id } = productos.find(p => p.codigo === (aprobada ? 'S0006' : 'S0001'));
+  return { producto_id, cantidad: 1, precio: aprobada ? costo_estimado : null, orden_reparacion_id };
+}
 
 // ---------- Equipos ----------
 // Los del cliente que pueden volver a entrar: uno que sigue en el taller no se registra otra vez
@@ -100,9 +112,14 @@ export function revisarIngreso(datos) {
   };
 }
 
+function revisarCosto(costo, obligatorio) {
+  if (obligatorio) return revisarMontoPositivo(costo);
+  return opcional(costo) ? revisarMonto(costo) : { monto: null, error: '' };
+}
+
 // Sin aprobación del cliente no hay reparación, y tampoco garantía
-export function revisarAvance({ codigo, diagnostico, costo }, orden) {
-  const { monto, error } = opcional(costo) ? revisarMonto(costo) : { monto: null, error: '' };
+export function revisarAvance({ codigo, diagnostico, costo, cobrar }, orden) {
+  const { monto, error } = revisarCosto(costo, cobrar && orden.aprobada);
   return {
     orden: {
       diagnostico: opcional(diagnostico),

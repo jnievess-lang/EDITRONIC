@@ -7,6 +7,11 @@ export const tiposidentificacion = [
   { tipo_identificacion_id: 4, codigo: 'consumidor_final', nombre: 'Consumidor final', codigo_sri: null, activo: true }
 ];
 
+export const tiposiva = [
+  { tipo_iva_id: 1, nombre: 'IVA 15 %', porcentaje: 15, codigo_sri: null, activo: true },
+  { tipo_iva_id: 2, nombre: 'IVA 0 %', porcentaje: 0, codigo_sri: null, activo: true }
+];
+
 export const metodospago = [
   { metodo_pago_id: 1, nombre: 'Efectivo', es_efectivo: true, activo: true },
   { metodo_pago_id: 2, nombre: 'Transferencia', es_efectivo: false, activo: true },
@@ -26,6 +31,13 @@ export const marcas = [
   { marca_id: 4, nombre: 'Lenovo', activo: true },
   { marca_id: 5, nombre: 'LG', activo: true },
   { marca_id: 6, nombre: 'Dell', activo: true }
+];
+
+export const categoriasproducto = [
+  { categoria_producto_id: 1, nombre: 'Accesorio', es_servicio: false, activo: true },
+  { categoria_producto_id: 2, nombre: 'Repuesto', es_servicio: false, activo: true },
+  { categoria_producto_id: 3, nombre: 'Equipo', es_servicio: false, activo: true },
+  { categoria_producto_id: 4, nombre: 'Servicio', es_servicio: true, activo: true }
 ];
 
 export const tiposequipo = [

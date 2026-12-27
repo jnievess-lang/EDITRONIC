@@ -7,7 +7,7 @@ import { usuarios } from '../datos/usuarios.js';
 import { buscarAbierta, efectivoEsperado, listarCierres, listarMovimientos, resumirCaja, resumirMetodos, revisarMonto, revisarMovimiento } from '../logica/caja.js';
 import { dinero, hora, tiempoDesde } from '../logica/calculos.js';
 import { avisar, irAEntrada, mostrarArmazon, mostrarCajaLateral } from './armazon.js';
-import { $, chip, escapar, hacerRodante, mostrarErrores, mostrarFilas, opcion, saldoCaja } from './piezas.js';
+import { $, chip, escapar, hacerRodante, mostrarErrores, mostrarFilas, mostrarMetodos, saldoCaja } from './piezas.js';
 
 const apertura = $('#apertura');
 const movimiento = $('#movimiento');
@@ -60,10 +60,6 @@ function mostrarCaja() {
   }
   mostrarCierres();
   mostrarCajaLateral();
-}
-
-function mostrarMetodos() {
-  $('#metodos').insertAdjacentHTML('beforeend', metodospago.filter(m => m.activo).map((m, i) => opcion('metodo', m.metodo_pago_id, m.nombre, i === 0)).join(''));
 }
 
 // ---------- Cambios ----------
@@ -136,7 +132,7 @@ cierre.addEventListener('input', () => {
 // ---------- Inicio ----------
 function mostrarInicio() {
   mostrarArmazon('caja');
-  mostrarMetodos();
+  mostrarMetodos('#metodos', metodospago);
   mostrarCaja();
   document.querySelectorAll('.boton-tecla').forEach(hacerRodante);
 }

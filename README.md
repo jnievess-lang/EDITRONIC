@@ -58,5 +58,5 @@ Cómo agregar una pantalla: [docs/arquitectura.md](docs/arquitectura.md).
 - [x] Equipos
 
 **Daniel**
-- [ ] Ventas
-- [ ] Facturas
+- [x] Ventas
+- [x] Facturas

@@ -11,8 +11,12 @@ import { $, activarBuscador, escapar, hacerRodante, mostrarErrores, mostrarFilas
 const hoja = $('#hoja-cliente');
 const formulario = $('#cliente');
 const identificacion = $('#identificacion');
-// Quien vino desde Registrar equipo regresa allá con su cliente elegido
-const vieneDeEquipos = new URLSearchParams(location.search).has('volver');
+// Quien vino a registrar un cliente regresa a su pantalla con él elegido
+const regresos = {
+  equipos: uuid => `equipos.html?cliente=${uuid}#registrar`,
+  ventas: uuid => `ventas.html?cliente=${uuid}`
+};
+const regresar = regresos[new URLSearchParams(location.search).get('volver')];
 const campos = [identificacion, $('#nombre'), $('#telefono'), $('#correo')];
 
 let editado;
@@ -83,7 +87,7 @@ formulario.addEventListener('submit', evento => {
   if (conError) return conError.focus();
 
   const { uuid } = editado ? editarCliente(editado, cliente) : agregarCliente(cliente);
-  if (vieneDeEquipos) return location.replace(`equipos.html?cliente=${uuid}#registrar`);
+  if (regresar) return location.replace(regresar(uuid));
 
   avisar(editado ? 'Cambios guardados' : 'Cliente registrado');
   formulario.reset();

@@ -73,6 +73,7 @@
 /* La flecha queda sobre la lista: tocarla también la abre */
 .campo select { padding-right: 36px; text-overflow: ellipsis; }
 .campo select + .icono { margin: 0 var(--e-s) 0 -32px; pointer-events: none; }
+.diferencia { padding-right: 14px; font-size: var(--t-chica); font-weight: 500; white-space: nowrap; }
 .campo:has(textarea) { border-radius: var(--r-l); }
 .campo textarea { height: auto; padding: var(--e-s) 10px; resize: none; field-sizing: content; }
 /* Tapa el fondo azul que pone el navegador al autocompletar */
@@ -110,6 +111,26 @@
 }
 .opciones label:has(:checked) { border-color: var(--tinta); background: var(--tinta); color: var(--inversa); }
 .opciones :checked + small { color: inherit; }
+
+/* ---------- Filtro ---------- */
+.filtro { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: var(--separacion); }
+
+@container (min-width: 640px) {
+  .filtro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- Coincidencias ---------- */
+.coincidencias { margin: var(--e-xs) 0 0; }
+.coincidencias p { margin: 0 4px; font-size: var(--t-chica); color: var(--tinta-2); }
+.coincidencias label { padding: 6px var(--e-m); line-height: 1.2; }
+
+/* ---------- Datos ---------- */
+.datos { margin: 0 0 20px; padding: 4px var(--e-m); border-radius: var(--r-m); background: var(--superficie); font-size: var(--t-chica); }
+.datos div { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: var(--e-s); padding: 10px 0; }
+.datos div + div { border-top: 1px solid var(--linea); }
+.datos dt { color: var(--tinta-2); }
+.datos dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.datos .enlace { margin: -10px 0; padding: 0; font-weight: 500; color: var(--tinta); }
 
 /* ---------- Tarjeta ---------- */
 .tarjeta { padding: var(--e-m); border-radius: var(--r-panel); background: var(--superficie); }
@@ -158,6 +179,7 @@
 }
 
 /* ---------- Caja ---------- */
+.caja-cerrada .si-abierta, body:not(.caja-cerrada) .si-cerrada { display: none; }
 .caja { display: flex; flex-wrap: wrap; align-items: end; gap: var(--e-m); }
 .caja .tarjeta-titulo { width: 100%; margin: 0; }
 .caja-saldo { flex: 1 1 200px; }

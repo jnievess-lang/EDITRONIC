@@ -1,6 +1,7 @@
 // Editronic · Piezas que usan todas las pantallas
 
 import { dinero, tiempoDesde } from '../logica/calculos.js';
+import { buscarClientes } from '../logica/clientes.js';
 
 const iconos = new URL('../../assets/iconos/iconos.svg', import.meta.url);
 export const paginas = new URL('../../html/', import.meta.url);
@@ -12,6 +13,8 @@ export const chip = (texto, tono) => `<span class="chip chip-${tono}">${texto}</
 
 export const opcion = (grupo, valor, texto, elegida) => `
   <label><input class="oculto" type="radio" name="${grupo}" value="${valor}" ${elegida ? 'checked' : ''}>${texto}</label>`;
+
+export const dato = (nombre, valor) => valor ? `<div><dt>${nombre}</dt><dd>${valor}</dd></div>` : '';
 
 export const saldoCaja = ({ saldo, apertura, ingresos, egresos }) => `
   <p class="caja-saldo"><strong>${dinero(saldo)}</strong><small>Abrió con ${dinero(apertura)}</small></p>
@@ -45,6 +48,21 @@ export function activarBuscador(mostrar) {
     mostrar();
     $('#buscar').focus();
   }));
+}
+
+export function mostrarMetodos(selector, metodos) {
+  $(selector).insertAdjacentHTML('beforeend', metodos.filter(m => m.activo).map((m, i) => opcion('metodo', m.metodo_pago_id, m.nombre, i === 0)).join(''));
+}
+
+export function mostrarCoincidencias(clientes, elegido, volver) {
+  const texto = $('#cliente').value.trim();
+  const encontrados = texto ? buscarClientes(clientes.filter(c => c.activo), texto) : [];
+  const unico = encontrados.length === 1;
+  $('#coincidencias').hidden = !texto;
+  $('#coincidencias').innerHTML = encontrados.slice(0, 4).map(c =>
+    opcion('cliente_id', c.cliente_id, `${escapar(c.razon_social)}<small>${escapar(c.identificacion)}</small>`, unico || c.cliente_id === elegido)).join('')
+    || `<p>No está registrado. <a class="enlace" href="clientes.html?volver=${volver}#nuevo">Registrar cliente</a></p>`;
+  if (encontrados.length > 4) $('#coincidencias').insertAdjacentHTML('beforeend', '<p>Hay más. Escribe el apellido o la cédula.</p>');
 }
 
 // El mensaje de cada campo va en #error- más su id

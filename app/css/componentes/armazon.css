@@ -68,6 +68,7 @@
 @starting-style { .hoja[open] { transform: translateY(100%); } .hoja[open]::backdrop { opacity: 0; } }
 .hoja .redondo { background: var(--superficie); }
 .hoja h3 { margin: var(--e-m) 4px var(--e-xs); font-size: var(--t-chica); font-weight: 500; color: var(--tinta-2); }
+.hoja .formulario + h3 { margin-top: var(--e-l); }
 .modulos-grupo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-xs); }
 .modulos-grupo a {
   display: flex;

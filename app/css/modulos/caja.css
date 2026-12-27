@@ -1,4 +1,3 @@
-.caja-cerrada .si-abierta, body:not(.caja-cerrada) .si-cerrada { display: none; }
 .panel > .columnas { margin-top: 0; }
 .caja-cerrada .columnas { grid-template-columns: minmax(0, 1fr); margin-top: var(--separacion); }
 
@@ -39,4 +38,3 @@
 /* ---------- Cierre ---------- */
 .esperado { margin: 0 4px 20px; color: var(--tinta-2); }
 .esperado strong { color: var(--tinta); }
-.diferencia { padding-right: 14px; font-size: var(--t-chica); font-weight: 500; white-space: nowrap; }
