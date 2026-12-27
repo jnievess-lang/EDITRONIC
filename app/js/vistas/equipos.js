@@ -5,10 +5,9 @@ import { clientes } from '../datos/clientes.js';
 import * as taller from '../datos/equipos.js';
 import { leerSesion } from '../datos/sesion.js';
 import { cantidad, dinero, hora, tiempoDesde } from '../logica/calculos.js';
-import { buscarClientes } from '../logica/clientes.js';
 import { buscarOrdenes, listarEquipos, listarHistorial, listarOrdenes, listarSiguientes, resumirEquipos, revisarAvance, revisarIngreso } from '../logica/equipos.js';
 import { avisar, irAEntrada, mostrarArmazon } from './armazon.js';
-import { $, activarBuscador, chip, escapar, filaOrden, hacerRodante, mostrarErrores, mostrarFilas, opcion } from './piezas.js';
+import { $, activarBuscador, chip, dato, escapar, filaOrden, hacerRodante, mostrarCoincidencias, mostrarErrores, mostrarFilas, opcion } from './piezas.js';
 
 const bd = { ...catalogos, ...taller, clientes };
 const parametros = new URLSearchParams(location.search);
@@ -60,15 +59,8 @@ function mostrarAnteriores() {
   mostrarEquipoNuevo();
 }
 
-function mostrarCoincidencias(elegido = clienteElegido()) {
-  const texto = cliente.value.trim();
-  const encontrados = texto ? buscarClientes(clientes.filter(c => c.activo), texto) : [];
-  const unico = encontrados.length === 1;
-  $('#coincidencias').hidden = !texto;
-  $('#coincidencias').innerHTML = encontrados.slice(0, 4).map(c =>
-    opcion('cliente_id', c.cliente_id, `${escapar(c.razon_social)}<small>${escapar(c.identificacion)}</small>`, unico || c.cliente_id === elegido)).join('')
-    || '<p>No está registrado. <a class="enlace" href="clientes.html?volver#nuevo">Registrar cliente</a></p>';
-  if (encontrados.length > 4) $('#coincidencias').insertAdjacentHTML('beforeend', '<p>Hay más. Escribe el apellido o la cédula.</p>');
+function mostrarClientes(elegido = clienteElegido()) {
+  mostrarCoincidencias(clientes, elegido);
   mostrarAnteriores();
 }
 
@@ -77,12 +69,10 @@ const mostrarRegistro = () => $('#hoja-registro').showModal();
 function mostrarClienteNuevo(uuid) {
   const { cliente_id, identificacion } = clientes.find(c => c.uuid === uuid) ?? {};
   cliente.value = identificacion ?? '';
-  mostrarCoincidencias(cliente_id);
+  mostrarClientes(cliente_id);
 }
 
 // ---------- Contenido: orden ----------
-const dato = (nombre, valor) => valor ? `<div><dt>${nombre}</dt><dd>${valor}</dd></div>` : '';
-
 function mostrarDatos(orden, cerrada) {
   const telefono = escapar(orden.telefono ?? '');
   $('#titulo-orden').textContent = orden.numero;
@@ -142,7 +132,7 @@ $('#ordenes').addEventListener('click', evento => {
   mostrarOrden(new URL(enlace.href).searchParams.get('orden'));
 });
 
-cliente.addEventListener('input', () => mostrarCoincidencias());
+cliente.addEventListener('input', () => mostrarClientes());
 $('#coincidencias').addEventListener('change', mostrarAnteriores);
 equipo.addEventListener('change', mostrarEquipoNuevo);
 registro.addEventListener('input', () => mostrarErrores([cliente, dano], {}));
@@ -162,7 +152,7 @@ registro.addEventListener('submit', evento => {
     usuario_id: leerSesion().usuario_id
   });
   terminar(registro, `Orden ${numero} registrada`);
-  mostrarCoincidencias();
+  mostrarClientes();
   history.replaceState(null, '', location.pathname);
 });
 
