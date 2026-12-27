@@ -38,8 +38,14 @@ assert.equal(erroresCliente({ identificacion: '000000009' }).identificacion, 'La
 assert.equal(erroresCliente({ tipo_identificacion_id: '2' }).identificacion, 'El RUC tiene 13 números');
 assert.deepEqual(erroresCliente({ tipo_identificacion_id: '3', identificacion: 'AB12345' }), {});
 assert.deepEqual(erroresCliente({ telefono: '+593 99 123 4567', correo: 'ana@correo.test' }), {});
+assert.deepEqual(['-------', '123456', '099 123 456a'].map(telefono => Object.keys(erroresCliente({ telefono }))), Array(3).fill(['telefono']));
 assert.equal(erroresCliente({ identificacion: '0000000001' }).identificacion, 'Ya está registrada: María Cedeño');
 assert.deepEqual(erroresCliente({ identificacion: '0000000001' }, clientes[0]), {});
+
+// El teléfono se guarda sin espacios ni guiones, y el pasaporte en mayúsculas: así se encuentran y no se repiten
+const extranjera = revisarCliente({ ...persona, tipo_identificacion_id: '3', identificacion: 'ab12345', telefono: '099 123-4567' }, clientes, tiposidentificacion).cliente;
+assert.deepEqual([extranjera.identificacion, extranjera.telefono], ['AB12345', '0991234567']);
+assert.ok(revisarCliente({ ...persona, tipo_identificacion_id: '3', identificacion: 'Ab12345' }, [extranjera], tiposidentificacion).errores.identificacion);
 
 // ---------- Equipos ----------
 const bd = { ...catalogos, ...taller, clientes };

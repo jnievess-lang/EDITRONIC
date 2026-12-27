@@ -146,6 +146,7 @@
 .tabla tr:has(.abrir):active, .tabla tr:has(.abrir):active td { background: var(--superficie-2); }
 
 /* ---------- Órdenes ---------- */
+.ordenes td { overflow-wrap: anywhere; }
 .ordenes td:nth-child(1) small { margin-left: var(--e-xs); }
 .ordenes td:nth-child(5) { grid-area: 1 / 2; }
 .ordenes td:nth-child(2) { font-size: var(--t-base); font-weight: 500; color: var(--tinta); }

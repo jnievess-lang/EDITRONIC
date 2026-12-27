@@ -48,7 +48,9 @@ function mostrarOpciones() {
 
 const clienteElegido = () => Number(new FormData(registro).get('cliente_id'));
 
-const mostrarEquipoNuevo = () => { $('#equipo-nuevo').hidden = equipo.value !== ''; };
+function mostrarEquipoNuevo() {
+  $('#equipo-nuevo').hidden = equipo.value !== '';
+}
 
 function mostrarAnteriores() {
   const anteriores = listarEquipos(clienteElegido(), listarOrdenes(bd), bd);
@@ -60,19 +62,21 @@ function mostrarAnteriores() {
 
 function mostrarCoincidencias(elegido = clienteElegido()) {
   const texto = cliente.value.trim();
-  const encontrados = buscarClientes(clientes.filter(c => c.activo), texto).slice(0, 4);
+  const encontrados = texto ? buscarClientes(clientes.filter(c => c.activo), texto) : [];
+  const unico = encontrados.length === 1;
   $('#coincidencias').hidden = !texto;
-  $('#coincidencias').innerHTML = texto && (encontrados.map(c =>
-    opcion('cliente_id', c.cliente_id, `${escapar(c.razon_social)}<small>${escapar(c.identificacion)}</small>`, encontrados.length === 1 || c.cliente_id === elegido)).join('')
-    || '<p>No está registrado. <a class="enlace" href="clientes.html?volver#nuevo">Registrar cliente</a></p>');
+  $('#coincidencias').innerHTML = encontrados.slice(0, 4).map(c =>
+    opcion('cliente_id', c.cliente_id, `${escapar(c.razon_social)}<small>${escapar(c.identificacion)}</small>`, unico || c.cliente_id === elegido)).join('')
+    || '<p>No está registrado. <a class="enlace" href="clientes.html?volver#nuevo">Registrar cliente</a></p>';
+  if (encontrados.length > 4) $('#coincidencias').insertAdjacentHTML('beforeend', '<p>Hay más. Escribe el apellido o la cédula.</p>');
   mostrarAnteriores();
 }
 
 const mostrarRegistro = () => $('#hoja-registro').showModal();
 
 function mostrarClienteNuevo(uuid) {
-  const { cliente_id, razon_social } = clientes.find(c => c.uuid === uuid) ?? {};
-  cliente.value = razon_social ?? '';
+  const { cliente_id, identificacion } = clientes.find(c => c.uuid === uuid) ?? {};
+  cliente.value = identificacion ?? '';
   mostrarCoincidencias(cliente_id);
 }
 
@@ -159,6 +163,7 @@ registro.addEventListener('submit', evento => {
   });
   terminar(registro, `Orden ${numero} registrada`);
   mostrarCoincidencias();
+  history.replaceState(null, '', location.pathname);
 });
 
 avance.addEventListener('submit', evento => {
@@ -173,6 +178,7 @@ avance.addEventListener('submit', evento => {
   if (datos.codigo !== codigo) taller.agregarEstado({ orden_reparacion_id, codigo: datos.codigo, usuario_id: leerSesion().usuario_id });
   abierta = undefined;
   terminar(avance, `Orden ${numero} guardada`);
+  $('#contenido').focus({ preventScroll: true });
 });
 
 // ---------- Inicio ----------

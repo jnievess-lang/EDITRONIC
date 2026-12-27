@@ -86,10 +86,12 @@ formulario.addEventListener('submit', evento => {
   if (vieneDeEquipos) return location.replace(`equipos.html?cliente=${uuid}#registrar`);
 
   avisar(editado ? 'Cambios guardados' : 'Cliente registrado');
-  editado = undefined;
   formulario.reset();
   hoja.close();
   mostrarClientes();
+  if (editado) $('#contenido').focus({ preventScroll: true });
+  editado = undefined;
+  history.replaceState(null, '', location.pathname);
 });
 
 // ---------- Inicio ----------
