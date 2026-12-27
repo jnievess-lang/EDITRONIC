@@ -8,15 +8,15 @@ export const valorLinea = linea => linea.cantidad * linea.precio_unitario - line
 
 const valorSinIva = linea => Math.round(valorLinea(linea) * 100 / (100 + linea.porcentaje_iva));
 
-// «elegidos» son los productos de la venta con su cantidad. «productos» ya trae el precio de la tarifa del cliente
-export const listarLineas = (elegidos, productos) => elegidos.map(({ producto_id, cantidad }) => {
+// «elegidos» son los productos de la venta con su cantidad. «productos» ya trae el precio de la tarifa del cliente; el de una orden es el acordado
+export const listarLineas = (elegidos, productos) => elegidos.map(({ producto_id, cantidad, precio }) => {
   const producto = productos.find(p => p.producto_id === producto_id);
   return {
     producto_id,
     tarifa_id: producto.tarifa_id,
     descripcion: producto.nombre,
     cantidad,
-    precio_unitario: producto.precio,
+    precio_unitario: precio ?? producto.precio,
     descuento: 0,
     porcentaje_iva: producto.porcentaje_iva,
     costo_unitario: producto.precio_compra

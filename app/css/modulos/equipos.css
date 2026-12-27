@@ -1,3 +1,6 @@
+/* ---------- Orden ---------- */
+.cobro { margin-top: var(--e-xs); }
+
 /* ---------- Tablet ---------- */
 /* «Esperando aprobación» ocupa más que «Pendiente»: las otras columnas se reparten el resto */
 @container (min-width: 640px) and (max-width: 979px) {

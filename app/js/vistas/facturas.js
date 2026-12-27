@@ -2,7 +2,9 @@
 
 import { agregarMovimiento, movimientoscaja, sesionescaja } from '../datos/caja.js';
 import { metodospago } from '../datos/catalogos.js';
+import { ordenesreparacion } from '../datos/equipos.js';
 import { anularFactura, detallefactura, facturas } from '../datos/facturas.js';
+import { movimientosinventario } from '../datos/productos.js';
 import { leerSesion } from '../datos/sesion.js';
 import { buscarAbierta } from '../logica/caja.js';
 import { cantidad, dinero, hora, tiempoDesde } from '../logica/calculos.js';
@@ -47,11 +49,13 @@ function mostrarFacturas() {
 
 // ---------- Contenido: factura ----------
 function mostrarDatos(factura) {
+  const orden = ordenesreparacion.find(o => o.orden_reparacion_id === factura.orden_reparacion_id);
   $('#titulo-factura').textContent = factura.numero;
   $('#datos-factura').innerHTML = dato('Estado', chip(factura.estado, tonos[factura.grupo]))
     + dato('Saldo', factura.saldo && dinero(factura.saldo))
     + dato('Cliente', escapar(factura.cliente_razon_social))
     + dato('Cédula o RUC', escapar(factura.cliente_identificacion))
+    + dato('Orden', orden && `<a class="enlace" href="equipos.html?orden=${orden.uuid}">${escapar(orden.numero)}</a>`)
     + dato('Fecha', momento(factura.fecha_emision))
     + dato('Anulada', factura.fecha_anulacion && momento(factura.fecha_anulacion))
     + dato('Motivo', escapar(factura.motivo_anulacion ?? ''));
@@ -85,7 +89,11 @@ function mostrarAnulacion(factura) {
   anular.open = false;
   anular.hidden = factura.grupo === 'anulada';
   $('#sin-caja').hidden = anular.hidden;
-  $('#devolucion').textContent = `Los productos vuelven al inventario${devoluciones.length ? ` y se devuelven ${devoluciones.join(' y ')}` : ''}. No se puede deshacer.`;
+  $('#devolucion').textContent = [
+    movimientosinventario.some(m => m.factura_id === factura.factura_id) && 'Los productos vuelven al inventario.',
+    devoluciones.length && `Se devuelven ${devoluciones.join(' y ')}.`,
+    'No se puede deshacer.'
+  ].filter(Boolean).join(' ');
   mostrarErrores([motivo], {});
 }
 

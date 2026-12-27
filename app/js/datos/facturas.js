@@ -52,9 +52,9 @@ const esServicio = producto_id => {
 };
 
 // ---------- Cambios ----------
-export function agregarFactura({ cliente, lineas, totales, usuario_id }) {
+export function agregarFactura({ cliente, lineas, totales, orden_reparacion_id = null, usuario_id }) {
   const factura_id = siguienteId(facturas, 'factura_id');
-  const factura = { factura_id, uuid: nuevoUuid(), numero: numeroDocumento('FAC-', factura_id), cliente_id: cliente.cliente_id, cliente_identificacion: cliente.identificacion, cliente_razon_social: cliente.razon_social, cliente_direccion: cliente.direccion, orden_reparacion_id: null, proforma_id: null, fecha_emision: ahora(), ...totales, fecha_anulacion: null, motivo_anulacion: null, usuario_anulacion_id: null, pdf_archivo_id: null, usuario_id };
+  const factura = { factura_id, uuid: nuevoUuid(), numero: numeroDocumento('FAC-', factura_id), cliente_id: cliente.cliente_id, cliente_identificacion: cliente.identificacion, cliente_razon_social: cliente.razon_social, cliente_direccion: cliente.direccion, orden_reparacion_id, proforma_id: null, fecha_emision: ahora(), ...totales, fecha_anulacion: null, motivo_anulacion: null, usuario_anulacion_id: null, pdf_archivo_id: null, usuario_id };
   facturas.push(factura);
   lineas.forEach(linea => detallefactura.push({ detalle_factura_id: siguienteId(detallefactura, 'detalle_factura_id'), factura_id, ...linea }));
   guardarFacturas();

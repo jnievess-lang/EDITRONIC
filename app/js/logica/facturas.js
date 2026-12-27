@@ -24,6 +24,8 @@ export function resumirFacturas(facturas) {
 export const buscarFacturas = (facturas, texto) => facturas.filter(f =>
   simplificar(`${f.numero} ${f.cliente_razon_social} ${f.cliente_identificacion}`).includes(simplificar(texto)));
 
+export const buscarVigente = (facturas, orden_reparacion_id) => facturas.find(f => f.orden_reparacion_id === orden_reparacion_id && !f.fecha_anulacion);
+
 export const listarDetalle = (factura, detallefactura) => deFactura(factura, detallefactura).map(d => ({ ...d, valor: valorLinea(d) }));
 
 export const listarPagos = (factura, movimientos, metodos) => deFactura(factura, movimientos).map(m => ({

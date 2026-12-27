@@ -3,6 +3,7 @@
 import { agregarMovimiento, sesionescaja } from '../datos/caja.js';
 import * as catalogos from '../datos/catalogos.js';
 import { clientes } from '../datos/clientes.js';
+import { ordenesreparacion } from '../datos/equipos.js';
 import { agregarFactura } from '../datos/facturas.js';
 import * as almacen from '../datos/productos.js';
 import { leerSesion } from '../datos/sesion.js';
@@ -23,6 +24,8 @@ const campos = [producto, cliente, monto];
 const clienteElegido = () => clientes.find(c => c.cliente_id === Number(new FormData(venta).get('cliente_id')));
 const productosConPrecio = () => listarProductos({ ...catalogos, ...almacen }, clienteElegido()?.tarifa_id);
 const lineasElegidas = () => listarLineas(elegidos, productosConPrecio());
+const cobroElegido = () => elegidos.find(e => e.orden_reparacion_id);
+const ordenElegida = () => ordenesreparacion.find(o => o.orden_reparacion_id === cobroElegido()?.orden_reparacion_id);
 
 // ---------- Contenido: productos ----------
 function existencias({ stock }) {
@@ -50,14 +53,16 @@ function mostrarTarifa() {
 function mostrarLineas() {
   mostrarFilas('#lineas', lineasElegidas(), l => {
     const nombre = escapar(l.descripcion);
+    const deOrden = l.producto_id === cobroElegido()?.producto_id;
+    const detalle = deOrden ? `Orden ${escapar(ordenElegida().numero)}` : `${dinero(l.precio_unitario)} cada uno`;
     return `
     <tr role="row">
-      <td role="cell">${nombre}<small>${dinero(l.precio_unitario)} cada uno</small></td>
+      <td role="cell">${nombre}<small>${detalle}</small></td>
       <td role="cell">
         <div class="unidades">
           <button class="redondo" type="button" name="restar" value="${l.producto_id}" aria-label="${l.cantidad === 1 ? 'Quitar' : 'Restar uno a'} ${nombre}">${icono(l.cantidad === 1 ? 'cerrar' : 'restar')}</button>
           <span>${l.cantidad}</span>
-          <button class="redondo" type="button" name="sumar" value="${l.producto_id}" aria-label="Sumar uno a ${nombre}">${icono('sumar')}</button>
+          <button class="redondo" type="button" name="sumar" value="${l.producto_id}" aria-label="Sumar uno a ${nombre}" ${deOrden ? 'hidden' : ''}>${icono('sumar')}</button>
         </div>
       </td>
       <td role="cell">${dinero(valorLinea(l))}</td>
@@ -99,6 +104,7 @@ function mostrarClientes(elegido = clienteElegido()?.cliente_id) {
 
 // ---------- Cambios ----------
 function cambiarCantidad(producto_id, diferencia) {
+  if (diferencia > 0 && producto_id === cobroElegido()?.producto_id) return avisar(`La orden ${ordenElegida().numero} ya está en la venta`);
   const unidades = (elegidos.find(e => e.producto_id === producto_id)?.cantidad ?? 0) + diferencia;
   const sinStock = revisarStock(productosConPrecio().find(p => p.producto_id === producto_id), unidades);
   if (sinStock) return avisar(sinStock);
@@ -109,7 +115,13 @@ function cambiarCantidad(producto_id, diferencia) {
 
 function registrarVenta(lineas, pagado) {
   const { usuario_id } = leerSesion();
-  const { factura_id, numero } = agregarFactura({ cliente: clienteElegido(), lineas, totales: resumirVenta(lineas), usuario_id });
+  const { factura_id, numero } = agregarFactura({
+    cliente: clienteElegido(),
+    lineas,
+    totales: resumirVenta(lineas),
+    orden_reparacion_id: cobroElegido()?.orden_reparacion_id,
+    usuario_id
+  });
   if (pagado) agregarMovimiento({
     sesion_caja_id: buscarAbierta(sesionescaja).sesion_caja_id,
     tipo: 'ingreso',
@@ -183,7 +195,8 @@ venta.addEventListener('submit', evento => {
 
 // ---------- Inicio ----------
 function mostrarInicio() {
-  const nuevo = clientes.find(c => c.uuid === new URLSearchParams(location.search).get('cliente'));
+  const nuevo = clientes.find(c => c.uuid === new URLSearchParams(location.search).get('cliente'))
+    ?? clientes.find(c => c.cliente_id === ordenElegida()?.cliente_id);
   mostrarArmazon('ventas');
   document.body.classList.toggle('caja-cerrada', !buscarAbierta(sesionescaja));
   document.querySelectorAll('.boton-tecla').forEach(hacerRodante);

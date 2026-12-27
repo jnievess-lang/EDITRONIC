@@ -20,3 +20,10 @@ export function cerrarVenta() {
   elegidos.length = 0;
   guardarVenta();
 }
+
+// Empieza de nuevo: lo que quedó de otro cliente no se cobra junto con la orden
+export function abrirVenta(elegido) {
+  cerrarVenta();
+  elegidos.push(elegido);
+  guardarVenta();
+}

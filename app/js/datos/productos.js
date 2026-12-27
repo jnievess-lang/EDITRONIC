@@ -21,7 +21,8 @@ export const productos = [
   { producto_id: 14, uuid: 'a78b963e-e0d3-4623-9dee-0862f6dc1559', codigo: 'S0002', nombre: 'Mantenimiento de impresora', categoria_producto_id: 4, marca_id: null, tipo_iva_id: 1, calidad_repuesto: null, precio_compra: null, stock_minimo: 0, activo: true },
   { producto_id: 15, uuid: 'c2a0225b-fbf8-439c-a607-48d6d5293c11', codigo: 'S0003', nombre: 'Cambio de teclado', categoria_producto_id: 4, marca_id: null, tipo_iva_id: 1, calidad_repuesto: null, precio_compra: null, stock_minimo: 0, activo: true },
   { producto_id: 16, uuid: 'ad2d1904-7a7e-42bd-a997-369f42b70a33', codigo: 'S0004', nombre: 'Cambio de pantalla', categoria_producto_id: 4, marca_id: null, tipo_iva_id: 1, calidad_repuesto: null, precio_compra: null, stock_minimo: 0, activo: true },
-  { producto_id: 17, uuid: '27bb231b-195d-4e3c-be05-274a10169128', codigo: 'S0005', nombre: 'Reparación de consola', categoria_producto_id: 4, marca_id: null, tipo_iva_id: 1, calidad_repuesto: null, precio_compra: null, stock_minimo: 0, activo: true }
+  { producto_id: 17, uuid: '27bb231b-195d-4e3c-be05-274a10169128', codigo: 'S0005', nombre: 'Reparación de consola', categoria_producto_id: 4, marca_id: null, tipo_iva_id: 1, calidad_repuesto: null, precio_compra: null, stock_minimo: 0, activo: true },
+  { producto_id: 18, uuid: '5b0e8a3d-6c1f-4e27-9d84-2f7a91c3be56', codigo: 'S0006', nombre: 'Reparación de equipo', categoria_producto_id: 4, marca_id: null, tipo_iva_id: 1, calidad_repuesto: null, precio_compra: null, stock_minimo: 0, activo: true }
 ];
 
 // Sin fila para una tarifa, se usa la de Público
@@ -59,7 +60,8 @@ export const preciosproducto = [
   { producto_id: 14, tarifa_id: 1, precio: 2500 },
   { producto_id: 15, tarifa_id: 1, precio: 2500 },
   { producto_id: 16, tarifa_id: 1, precio: 3500 },
-  { producto_id: 17, tarifa_id: 1, precio: 4500 }
+  { producto_id: 17, tarifa_id: 1, precio: 4500 },
+  { producto_id: 18, tarifa_id: 1, precio: 3000 }
 ];
 
 // El stock de un producto son sus entradas menos sus salidas. Un servicio no tiene movimientos

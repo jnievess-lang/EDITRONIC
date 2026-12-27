@@ -13,8 +13,8 @@ import { buscarAbierta, efectivoEsperado, listarCierres, listarMovimientos, resu
 import { cantidad, dinero, hora, leerMonto, opcional, porcentaje, sumar, tiempoDesde } from './calculos.js';
 import { buscarClientes, listarClientes, revisarCliente } from './clientes.js';
 import { revisarEntrada } from './entrada.js';
-import { buscarOrdenes, listarEquipos, listarHistorial, listarOrdenes, listarSiguientes, resumirEquipos, revisarAvance, revisarIngreso } from './equipos.js';
-import { buscarFacturas, listarDetalle, listarDevoluciones, listarFacturas, listarPagos, resumirFacturas, revisarAbono, revisarAnulacion } from './facturas.js';
+import { buscarOrdenes, cobroOrden, listarEquipos, listarHistorial, listarOrdenes, listarSiguientes, porCobrar, resumirEquipos, revisarAvance, revisarIngreso } from './equipos.js';
+import { buscarFacturas, buscarVigente, listarDetalle, listarDevoluciones, listarFacturas, listarPagos, resumirFacturas, revisarAbono, revisarAnulacion } from './facturas.js';
 import { buscarProductos, listarProductos } from './productos.js';
 import { listarLineas, resumirVenta, revisarStock, revisarVenta, valorLinea } from './ventas.js';
 
@@ -109,6 +109,24 @@ assert.deepEqual(avance('no_aprobado', '').orden, { diagnostico: null, costo_est
 assert.equal(avance('reparado', '0').errores.costo, '');
 assert.notEqual(avance('reparado', 'mucho').errores.costo, '');
 
+// Para cobrar hace falta un costo, salvo que solo se cobre el diagnóstico
+const alCobrar = (aprobada, costo) => revisarAvance({ codigo: 'reparado', diagnostico: '', costo, cobrar: 'si' }, { aprobada }).errores.costo;
+assert.deepEqual(['45', '0', ''].map(costo => alCobrar(true, costo)), ['', 'El monto debe ser mayor que 0', 'Escribe un monto como 12,50']);
+assert.equal(alCobrar(false, ''), '');
+
+// Entregada sin aprobar, sigue siendo no aprobada
+assert.deepEqual([ordenes[0].aprobada, conEstado(4)[0].aprobada], [true, false]);
+const rechazada = listarOrdenes({ ...bd, historialestadosorden: [4, 7].map(estado_orden_id => ({ orden_reparacion_id: 166, estado_orden_id, fecha_hora: `2026-12-0${estado_orden_id}` })) })[0];
+assert.deepEqual([rechazada.codigo, rechazada.aprobada], ['entregado', false]);
+
+const cobrable = (grupo, aprobada, costo_estimado, factura) => porCobrar({ grupo, aprobada, costo_estimado }, factura);
+assert.deepEqual([['reparado', true, null], ['reparado', false, null], ['entregado', true, 4500], ['entregado', false, null]].map(o => cobrable(...o)), Array(4).fill(true));
+assert.deepEqual([['pendiente', true, 4500], [undefined, true, 4500], ['entregado', true, null], ['entregado', true, 0], ['reparado', true, 4500, {}]].map(o => cobrable(...o)), Array(5).fill(false));
+
+const cobrada = datos => cobroOrden({ orden_reparacion_id: 160, costo_estimado: 4500, ...datos }, almacen.productos);
+assert.deepEqual(cobrada({ aprobada: true }), { producto_id: 18, cantidad: 1, precio: 4500, orden_reparacion_id: 160 });
+assert.deepEqual(cobrada({ aprobada: false }), { producto_id: 13, cantidad: 1, precio: null, orden_reparacion_id: 160 });
+
 // ---------- Identificadores ----------
 assert.equal(siguienteId([], 'id'), 1);
 assert.equal(siguienteId([{ id: 7 }, { id: 2 }], 'id'), 8);
@@ -187,6 +205,10 @@ assert.deepEqual(resumirVenta([centavos, centavos, centavos]), { subtotal_sin_iv
 assert.equal(valorLinea({ ...centavos, cantidad: 3, descuento: 5 }), 25);
 assert.deepEqual(resumirVenta([{ ...centavos, precio_unitario: 11500, descuento: 1150 }]), { subtotal_sin_iva: 9000, total_descuento: 1150, total_iva: 1350, total: 10350 });
 
+// Una orden se cobra a su costo; el diagnóstico, al precio de siempre
+const deOrden = aprobada => listarLineas([cobrada({ aprobada })], catalogo).map(l => [l.descripcion, l.precio_unitario, 'orden_reparacion_id' in l]);
+assert.deepEqual([true, false].map(deOrden), [[['Reparación de equipo', 4500, false]], [['Diagnóstico', 1000, false]]]);
+
 const conNombre = clientes.find(c => c.cliente_id === 1);
 const sinNombre = clientes.find(c => c.razon_social === 'Consumidor final');
 const revisar = (datos, lineas = venta) => revisarVenta({ cliente: conNombre, pago: 'completo', ...datos }, lineas, catalogo, tiposidentificacion);
@@ -238,6 +260,12 @@ assert.deepEqual(encontradas('zambrano'), [4, 2]);
 assert.deepEqual(encontradas('0000000008001'), [9]);
 assert.deepEqual(encontradas('FAC-000008'), [8]);
 assert.equal(encontradas('').length, facturas.length);
+
+// Al anular su factura, la orden se puede cobrar de nuevo
+const deLaOrden = [{ factura_id: 1, orden_reparacion_id: 160, fecha_anulacion: ahora() }, { factura_id: 2, orden_reparacion_id: 160, fecha_anulacion: null }];
+assert.equal(buscarVigente(deLaOrden, 160).factura_id, 2);
+assert.equal(buscarVigente(deLaOrden.slice(0, 1), 160), undefined);
+assert.equal(buscarVigente(facturas, 160), undefined);
 
 assert.deepEqual(listarDetalle(factura(8), detallefactura).map(d => [d.descripcion, d.valor]), [['Computadora de escritorio Core i5', 230000]]);
 assert.deepEqual(listarPagos(factura(8), movimientoscaja, metodospago).map(p => [p.metodo, p.monto]), [['Transferencia', 212000]]);
