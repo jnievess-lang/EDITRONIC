@@ -124,6 +124,7 @@ Los módulos que no aparecen siguen las mismas reglas con las columnas de [entid
 - `usuarios` lleva `clave` en lugar de `hash_contrasena`, solo durante el avance.
 - Los cobros de ejemplo en `movimientoscaja` llevan el `factura_id` de su factura. Al cambiar uno, el total y lo abonado deben seguir cuadrando: lo revisa `pruebas.mjs`.
 - `agregarFactura` guarda la factura, sus líneas y la salida de inventario; los servicios no mueven stock. `anularFactura` devuelve las unidades. El cobro y la devolución se registran aparte, con `agregarMovimiento`.
+- `ventas.js` no es una tabla: `elegidos` guarda los productos de la venta en curso hasta cobrarla.
 - Lo que se registra en Clientes, Equipos, Facturas, Productos y Caja se guarda en `sessionStorage` con `guardado.js` y dura hasta cerrar la pestaña. Los cambios se hacen con las funciones de cada archivo (`agregarCliente`, `agregarOrden`, `cerrarCaja`), no editando los arrays desde la vista.
 - `agregarOrden` crea la orden con su primer estado, «Recibido», y copia `dias_garantia` del tipo de equipo. El número de órdenes y facturas sale del id, con `numeroDocumento`, hasta que exista `secuencias`.
 - Una fila nueva toma su id de `siguienteId` y su uuid de `nuevoUuid`. Contar las filas no sirve: los id del historial tienen saltos.

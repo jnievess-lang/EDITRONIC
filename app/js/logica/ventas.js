@@ -31,8 +31,8 @@ export function resumirVenta(lineas) {
 }
 
 // ---------- Validación ----------
-const buscarExcedido = (lineas, productos) => productos.find(p =>
-  p.stock !== null && lineas.some(l => l.producto_id === p.producto_id && l.cantidad > p.stock));
+export const revisarStock = ({ stock, nombre }, cantidad) =>
+  stock !== null && cantidad > stock ? `Solo hay ${stock} de ${nombre}` : '';
 
 const esConsumidorFinal = (cliente, tipos) =>
   tipos.find(t => t.tipo_identificacion_id === cliente?.tipo_identificacion_id)?.codigo === 'consumidor_final';
@@ -48,11 +48,11 @@ function revisarPago({ cliente, pago, monto }, total, tipos) {
 
 export function revisarVenta(datos, lineas, productos, tipos) {
   const { monto, error } = revisarPago(datos, resumirVenta(lineas).total, tipos);
-  const excedido = buscarExcedido(lineas, productos);
+  const sinStock = lineas.map(l => revisarStock(productos.find(p => p.producto_id === l.producto_id), l.cantidad)).find(Boolean);
 
   const errores = {};
   if (!lineas.length) errores.producto = 'Busca y agrega un producto';
-  if (excedido) errores.producto = `Solo hay ${excedido.stock} de ${excedido.nombre}`;
+  if (sinStock) errores.producto = sinStock;
   if (!datos.cliente) errores.cliente = 'Busca y elige un cliente';
   if (error) errores.monto = error;
   return { monto, errores };

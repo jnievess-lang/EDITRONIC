@@ -16,7 +16,7 @@ import { revisarEntrada } from './entrada.js';
 import { buscarOrdenes, listarEquipos, listarHistorial, listarOrdenes, listarSiguientes, resumirEquipos, revisarAvance, revisarIngreso } from './equipos.js';
 import { buscarFacturas, listarDetalle, listarFacturas, listarPagos, resumirFacturas, revisarAbono, revisarAnulacion } from './facturas.js';
 import { buscarProductos, listarProductos } from './productos.js';
-import { listarLineas, resumirVenta, revisarVenta, valorLinea } from './ventas.js';
+import { listarLineas, resumirVenta, revisarStock, revisarVenta, valorLinea } from './ventas.js';
 
 // ---------- Clientes ----------
 const { tarifas, tiposidentificacion } = catalogos;
@@ -207,6 +207,7 @@ assert.deepEqual(conCantidad('A0001', 7), {});
 assert.equal(conCantidad('A0001', 8).producto, 'Solo hay 7 de Cargador para laptop');
 assert.equal(conCantidad('R0004', 1).producto, 'Solo hay 0 de Lector para consola');
 assert.deepEqual(conCantidad('S0001', 50), {});
+assert.deepEqual([7, 8].map(n => revisarStock(conCodigo(catalogo, 'A0001'), n)), ['', 'Solo hay 7 de Cargador para laptop']);
 
 // ---------- Facturas ----------
 const emitidas = listarFacturas(facturas, movimientoscaja);

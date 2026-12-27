@@ -60,7 +60,7 @@ function mostrarAnteriores() {
 }
 
 function mostrarClientes(elegido = clienteElegido()) {
-  mostrarCoincidencias(clientes, elegido);
+  mostrarCoincidencias(clientes, elegido, 'equipos');
   mostrarAnteriores();
 }
 
