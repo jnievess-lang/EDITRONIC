@@ -1,6 +1,3 @@
-/* ---------- Orden ---------- */
-.formulario + h3 { margin-top: var(--e-l); }
-
 /* ---------- Tablet ---------- */
 /* «Esperando aprobación» ocupa más que «Pendiente»: las otras columnas se reparten el resto */
 @container (min-width: 640px) and (max-width: 979px) {

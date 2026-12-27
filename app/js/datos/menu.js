@@ -10,7 +10,7 @@ export const menu = [
     { id: 'clientes', nombre: 'Clientes', pagina: 'gestion/clientes.html' },
     { id: 'equipos', nombre: 'Equipos', pagina: 'gestion/equipos.html' },
     { id: 'ventas', nombre: 'Ventas', pagina: 'gestion/ventas.html' },
-    { id: 'facturas', nombre: 'Facturas' }
+    { id: 'facturas', nombre: 'Facturas', pagina: 'gestion/facturas.html' }
   ] },
   { grupo: 'Inventario', modulos: [
     { id: 'productos', nombre: 'Productos' },

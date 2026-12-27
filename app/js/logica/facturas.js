@@ -31,6 +31,13 @@ export const listarPagos = (factura, movimientos, metodos) => deFactura(factura,
   metodo: metodos.find(x => x.metodo_pago_id === m.metodo_pago_id).nombre
 }));
 
+// Se devuelve por el mismo método con que se pagó, para que cada uno cuadre en la caja
+export const listarDevoluciones = (factura, movimientos, metodos) => metodos.map(m => ({
+  metodo_pago_id: m.metodo_pago_id,
+  metodo: m.nombre,
+  monto: neto(deFactura(factura, movimientos).filter(x => x.metodo_pago_id === m.metodo_pago_id))
+})).filter(d => d.monto > 0);
+
 // ---------- Validación ----------
 export function revisarAbono(texto, saldo) {
   const { monto, error } = revisarMontoPositivo(texto);

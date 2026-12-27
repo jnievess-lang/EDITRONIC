@@ -14,7 +14,7 @@ import { cantidad, dinero, hora, leerMonto, opcional, porcentaje, sumar, tiempoD
 import { buscarClientes, listarClientes, revisarCliente } from './clientes.js';
 import { revisarEntrada } from './entrada.js';
 import { buscarOrdenes, listarEquipos, listarHistorial, listarOrdenes, listarSiguientes, resumirEquipos, revisarAvance, revisarIngreso } from './equipos.js';
-import { buscarFacturas, listarDetalle, listarFacturas, listarPagos, resumirFacturas, revisarAbono, revisarAnulacion } from './facturas.js';
+import { buscarFacturas, listarDetalle, listarDevoluciones, listarFacturas, listarPagos, resumirFacturas, revisarAbono, revisarAnulacion } from './facturas.js';
 import { buscarProductos, listarProductos } from './productos.js';
 import { listarLineas, resumirVenta, revisarStock, revisarVenta, valorLinea } from './ventas.js';
 
@@ -242,6 +242,12 @@ assert.equal(encontradas('').length, facturas.length);
 assert.deepEqual(listarDetalle(factura(8), detallefactura).map(d => [d.descripcion, d.valor]), [['Computadora de escritorio Core i5', 230000]]);
 assert.deepEqual(listarPagos(factura(8), movimientoscaja, metodospago).map(p => [p.metodo, p.monto]), [['Transferencia', 212000]]);
 assert.deepEqual(listarPagos(factura(11), movimientoscaja, metodospago), []);
+
+const devolver = pagos => listarDevoluciones(factura(11), pagos.map(([tipo, metodo_pago_id, monto]) => ({ factura_id: 11, tipo, metodo_pago_id, monto })), metodospago)
+  .map(d => [d.metodo, d.monto]);
+assert.deepEqual(devolver([]), []);
+assert.deepEqual(devolver([['ingreso', 1, 1000], ['ingreso', 2, 500], ['ingreso', 1, 250]]), [['Efectivo', 1250], ['Transferencia', 500]]);
+assert.deepEqual(devolver([['ingreso', 1, 1000], ['egreso', 1, 1000]]), []);
 
 assert.deepEqual(revisarAbono('180', 18000), { monto: 18000, error: '' });
 assert.equal(revisarAbono('180,01', 18000).error, 'Debe $180,00. Escribe ese monto o uno menor');
