@@ -4,8 +4,10 @@ import { movimientoscaja, sesionescaja } from '../datos/caja.js';
 import * as catalogos from '../datos/catalogos.js';
 import { clientes } from '../datos/clientes.js';
 import * as taller from '../datos/equipos.js';
+import { detallefactura, facturas } from '../datos/facturas.js';
 import { ahora, hace } from '../datos/fechas.js';
-import { nuevoUuid, siguienteId } from '../datos/identificadores.js';
+import { nuevoUuid, numeroDocumento, siguienteId } from '../datos/identificadores.js';
+import { movimientosinventario, preciosproducto, productos } from '../datos/productos.js';
 import { usuarios as empleados } from '../datos/usuarios.js';
 import { buscarAbierta, efectivoEsperado, listarCierres, listarMovimientos, resumirCaja, resumirMetodos, revisarMonto, revisarMovimiento } from './caja.js';
 import { cantidad, dinero, hora, leerMonto, opcional, porcentaje, sumar, tiempoDesde } from './calculos.js';
@@ -108,6 +110,7 @@ assert.notEqual(avance('reparado', 'mucho').errores.costo, '');
 assert.equal(siguienteId([], 'id'), 1);
 assert.equal(siguienteId([{ id: 7 }, { id: 2 }], 'id'), 8);
 assert.equal(siguienteId(taller.historialestadosorden, 'historial_estado_orden_id'), 414);
+assert.equal(numeroDocumento('FAC-', 12), 'FAC-000012');
 assert.match(nuevoUuid(), /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}$/);
 assert.notEqual(nuevoUuid(), nuevoUuid());
 
@@ -136,6 +139,23 @@ assert.equal(revisarMonto('0').error, '');
 assert.notEqual(revisarMonto('').error, '');
 assert.deepEqual(Object.keys(revisarMovimiento({ monto: '0', concepto: ' ' }).errores), ['monto', 'concepto']);
 assert.deepEqual(revisarMovimiento({ monto: '5', concepto: ' Taxi ' }), { monto: 500, concepto: 'Taxi', errores: {} });
+
+// ---------- Facturas ----------
+const lineasDe = factura => detallefactura.filter(d => d.factura_id === factura.factura_id);
+const abonado = factura => sumar(movimientoscaja.filter(m => m.factura_id === factura.factura_id), 'monto');
+const stock = producto => movimientosinventario.filter(m => m.producto_id === producto.producto_id)
+  .reduce((suma, m) => suma + (m.tipo === 'entrada' ? m.cantidad : -m.cantidad), 0);
+
+facturas.forEach(f => {
+  assert.equal(f.total, f.subtotal_sin_iva + f.total_iva, f.numero);
+  assert.equal(f.total, lineasDe(f).reduce((suma, l) => suma + l.cantidad * l.precio_unitario - l.descuento, 0), f.numero);
+});
+assert.deepEqual(facturas.filter(f => abonado(f) !== f.total).map(f => [f.numero, f.total - abonado(f)]), [['FAC-000004', 3000], ['FAC-000008', 18000], ['FAC-000011', 7350]]);
+assert.ok(detallefactura.every(d => preciosproducto.some(p => p.producto_id === d.producto_id && p.tarifa_id === d.tarifa_id && p.precio === d.precio_unitario)));
+assert.ok(productos.every(p => preciosproducto.some(x => x.producto_id === p.producto_id && x.tarifa_id === 1)));
+
+// La factura 4 se anuló: sus dos unidades volvieron
+assert.deepEqual(productos.map(stock), [7, 16, 8, 4, 12, 3, 2, 1, 0, 2, 2, 4, 0, 0, 0, 0, 0]);
 
 // ---------- Textos ----------
 assert.deepEqual([0, 1, 2].map(n => cantidad(n, 'equipo')), ['0 equipos', '1 equipo', '2 equipos']);

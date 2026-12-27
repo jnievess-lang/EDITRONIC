@@ -48,7 +48,7 @@ Lo que comparten varias pantallas:
 | `js/datos/catalogos.js` | marcas, estados, métodos de pago y otras listas cortas |
 | `js/datos/fechas.js` | `hace`, para fechas de ejemplo contadas desde hoy, y `ahora` |
 | `js/datos/guardado.js` | `leerGuardado` y `guardar`, para conservar lo registrado hasta cerrar la pestaña |
-| `js/datos/identificadores.js` | `siguienteId` y `nuevoUuid`, para las filas nuevas |
+| `js/datos/identificadores.js` | `siguienteId`, `nuevoUuid` y `numeroDocumento`, para las filas nuevas |
 
 Una pantalla interna empieza revisando `leerSesion()`, como hace `js/vistas/inicio.js`.
 

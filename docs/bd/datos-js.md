@@ -10,7 +10,7 @@ Los arrays de `app/js/datos/` imitan las tablas. Así, al migrar, cambia de dón
 4. **Dinero en centavos.** Es la única diferencia con la base: `11500` aquí, `115.00` allá. Los costos de ejemplo usan centavos completos; las fracciones de centavo solo existen en la base.
 5. **Fechas en ISO con la zona de Ecuador:** `'2026-12-24T09:30:00-05:00'`. «Hoy» o «Hace 3 días» se calcula al mostrar con `tiempoDesde`. Los ejemplos usan `hace(3, '09:30')`, de `fechas.js`, para que siempre parezcan recientes.
 6. **Lo que se calcula no se guarda** (ver la tabla de abajo).
-7. **Personas inventadas**, con cédulas que empiezan en `00` y correos `.test`. Nada sale del sistema viejo.
+7. **Personas inventadas**, con cédulas que empiezan en `00` y correos `.test`. Nada sale del sistema viejo. «Consumidor final» lleva `9999999999999`, el número genérico del SRI.
 
 ## Qué arrays usa cada módulo
 
@@ -113,16 +113,19 @@ Los módulos que no aparecen siguen las mismas reglas con las columnas de [entid
 
 | Archivo | Arrays |
 |---|---|
-| `catalogos.js` | Todos menos `tiposiva` y `categoriasproducto`, que llegan con Productos |
+| `catalogos.js` | Todos |
 | `clientes.js` | `clientes` |
 | `equipos.js` | `equipos`, `ordenesreparacion`, `historialestadosorden` |
+| `productos.js` | `productos`, `preciosproducto`, `movimientosinventario` |
+| `facturas.js` | `facturas`, `detallefactura` |
 | `caja.js` | `sesionescaja`, `movimientoscaja` |
 | `usuarios.js` | `usuarios`, `roles` |
 
 - `usuarios` lleva `clave` en lugar de `hash_contrasena`, solo durante el avance.
-- Los movimientos de caja llevan `concepto` y no `factura_id`, hasta que exista `facturas.js`.
-- Lo que se registra en Clientes, Equipos y Caja se guarda en `sessionStorage` con `guardado.js` y dura hasta cerrar la pestaña. Los cambios se hacen con las funciones de cada archivo (`agregarCliente`, `agregarOrden`, `cerrarCaja`), no editando los arrays desde la vista.
-- `agregarOrden` crea la orden con su primer estado, «Recibido», y copia `dias_garantia` del tipo de equipo. El número sale del id hasta que exista `secuencias`.
+- Los cobros de ejemplo en `movimientoscaja` llevan el `factura_id` de su factura. Al cambiar uno, el total y lo abonado deben seguir cuadrando: lo revisa `pruebas.mjs`.
+- `agregarFactura` guarda la factura, sus líneas y la salida de inventario; los servicios no mueven stock. `anularFactura` devuelve las unidades. El cobro y la devolución se registran aparte, con `agregarMovimiento`.
+- Lo que se registra en Clientes, Equipos, Facturas, Productos y Caja se guarda en `sessionStorage` con `guardado.js` y dura hasta cerrar la pestaña. Los cambios se hacen con las funciones de cada archivo (`agregarCliente`, `agregarOrden`, `cerrarCaja`), no editando los arrays desde la vista.
+- `agregarOrden` crea la orden con su primer estado, «Recibido», y copia `dias_garantia` del tipo de equipo. El número de órdenes y facturas sale del id, con `numeroDocumento`, hasta que exista `secuencias`.
 - Una fila nueva toma su id de `siguienteId` y su uuid de `nuevoUuid`. Contar las filas no sirve: los id del historial tienen saltos.
 - Las órdenes 1 a 159 son relleno generado al inicio de `equipos.js`, para que el panel cuente 166 de verdad.
 - Los demás archivos se crean con su pantalla.

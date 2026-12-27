@@ -17,7 +17,8 @@ export const clientes = leerGuardado('clientes').clientes ?? [
   { cliente_id: 9, uuid: 'e562c1b9-92b9-421e-9573-5339013107e1', tipo_identificacion_id: 2, identificacion: '0000000009001', razon_social: 'Farmacia Luna Nueva', telefono: '0900000009', correo: 'lunanueva@correo.test', direccion: 'Quevedo', tarifa_id: 1, activo: true, fecha_creacion: hace(200, '10:20') },
   { cliente_id: 10, uuid: 'f3c1adff-b08c-44c6-a244-b21f6fb2eceb', tipo_identificacion_id: 2, identificacion: '0000000010001', razon_social: 'Hotel Brisa Azul', telefono: '0900000010', correo: 'brisaazul@correo.test', direccion: 'Quevedo', tarifa_id: 1, activo: true, fecha_creacion: hace(200, '10:40') },
   { cliente_id: 11, uuid: '4a1dd8ee-675e-4a38-b83f-18285b7aad3d', tipo_identificacion_id: 2, identificacion: '0000000011001', razon_social: 'Papelería El Lápiz Rojo', telefono: '0900000011', correo: 'lapizrojo@correo.test', direccion: 'Quevedo', tarifa_id: 1, activo: true, fecha_creacion: hace(200, '11:00') },
-  { cliente_id: 12, uuid: 'f4f440fb-7cf7-4583-9b03-453ce1f91271', tipo_identificacion_id: 2, identificacion: '0000000012001', razon_social: 'Cooperativa Horizonte', telefono: '0900000012', correo: 'horizonte@correo.test', direccion: 'Quevedo', tarifa_id: 3, activo: true, fecha_creacion: hace(200, '11:20') }
+  { cliente_id: 12, uuid: 'f4f440fb-7cf7-4583-9b03-453ce1f91271', tipo_identificacion_id: 2, identificacion: '0000000012001', razon_social: 'Cooperativa Horizonte', telefono: '0900000012', correo: 'horizonte@correo.test', direccion: 'Quevedo', tarifa_id: 3, activo: true, fecha_creacion: hace(200, '11:20') },
+  { cliente_id: 13, uuid: '1679b57b-b165-4fc5-bdaa-87b94c122ba5', tipo_identificacion_id: 4, identificacion: '9999999999999', razon_social: 'Consumidor final', telefono: null, correo: null, direccion: null, tarifa_id: 1, activo: true, fecha_creacion: hace(200, '08:00') }
 ];
 
 const guardarClientes = () => guardar('clientes', { clientes });
