@@ -4,7 +4,7 @@ import { leerMonto, sumar } from './calculos.js';
 
 const deSesion = (sesion, movimientos) => movimientos.filter(m => m.sesion_caja_id === sesion.sesion_caja_id);
 const conSigno = m => m.tipo === 'ingreso' ? m.monto : -m.monto;
-const neto = movimientos => movimientos.reduce((suma, m) => suma + conSigno(m), 0);
+export const neto = movimientos => movimientos.reduce((suma, m) => suma + conSigno(m), 0);
 
 // ---------- Consultas ----------
 export const buscarAbierta = sesiones => sesiones.find(s => !s.fecha_cierre);
@@ -54,18 +54,22 @@ export const listarCierres = (sesiones, movimientos, metodos, usuarios) => sesio
 }).reverse();
 
 // ---------- Validación ----------
-const ejemplo = 'Escribe un monto como 12,50';
-
 // Abrir y cerrar admiten 0: puede no haber efectivo
 export function revisarMonto(texto) {
   const monto = leerMonto(texto);
-  return { monto, error: monto === null ? ejemplo : '' };
+  return { monto, error: monto === null ? 'Escribe un monto como 12,50' : '' };
 }
 
-export function revisarMovimiento({ monto, concepto }) {
-  const centavos = leerMonto(monto);
+export function revisarMontoPositivo(texto) {
+  const { monto, error } = revisarMonto(texto);
+  return { monto, error: monto === 0 ? 'El monto debe ser mayor que 0' : error };
+}
+
+export function revisarMovimiento(datos) {
+  const { monto, error } = revisarMontoPositivo(datos.monto);
+  const concepto = datos.concepto.trim();
   const errores = {};
-  if (!centavos) errores.monto = centavos === 0 ? 'El monto debe ser mayor que 0' : ejemplo;
-  if (!concepto.trim()) errores.concepto = 'Escribe de qué es el dinero';
-  return { monto: centavos, concepto: concepto.trim(), errores };
+  if (error) errores.monto = error;
+  if (!concepto) errores.concepto = 'Escribe de qué es el dinero';
+  return { monto, concepto, errores };
 }
