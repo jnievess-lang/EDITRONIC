@@ -1,0 +1,1 @@
+[{"tarifa_id":1,"nombre":"Público","es_predeterminada":true,"activo":true},{"tarifa_id":2,"nombre":"Técnico","es_predeterminada":false,"activo":true},{"tarifa_id":3,"nombre":"Mayorista","es_predeterminada":false,"activo":true}]
