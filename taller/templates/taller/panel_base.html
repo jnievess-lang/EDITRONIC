@@ -1,0 +1,39 @@
+{% extends "taller/base.html" %}
+{% load static %}
+{% block estilos %}
+  <link rel="stylesheet" href="{% static 'css/componentes/armazon.css' %}">
+  {% block estilos_modulo %}{% endblock %}
+{% endblock %}
+{% block cuerpo %}
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <aside class="lateral">
+    <div class="marca">
+      <img src="{% static 'assets/iconos/sello.svg' %}" alt="" width="40" height="40">
+      <p class="etiqueta"><strong>Editronic</strong><small>Gestión técnica y ventas</small></p>
+      <button id="compactar" class="redondo" type="button" aria-label="Menú completo" aria-expanded="true">
+        <svg class="icono" aria-hidden="true"><use href="{% static 'assets/iconos/iconos.svg' %}#panel"/></svg>
+      </button>
+    </div>
+    <nav id="menu" class="menu" aria-label="Menú principal"></nav>
+    <p class="caja-lateral"></p>
+  </aside>
+
+  <main id="contenido" class="contenido" tabindex="-1">
+    <div class="barra">
+      <p class="marca-movil"><img src="{% static 'assets/iconos/sello.svg' %}" alt="" width="36" height="36"><strong>Editronic</strong></p>
+      <p class="sello-estado"><svg class="icono" aria-hidden="true"><use href="{% static 'assets/iconos/iconos.svg' %}#nube"/></svg>{% block estado_conexion %}Guardado{% endblock %}</p>
+      <a class="enlace solo-laptop" href="#sin-internet">Registro sin internet</a>
+      <div class="usuario solo-laptop"></div>
+      <button class="salir redondo solo-laptop" type="button" aria-label="Cerrar sesión" title="Cerrar sesión">
+        <svg class="icono" aria-hidden="true"><use href="{% static 'assets/iconos/iconos.svg' %}#salir"/></svg>
+      </button>
+    </div>
+
+    {% block contenido %}{% endblock %}
+  </main>
+  {% block dialogos %}{% endblock %}
+
+  <output id="aviso" class="aviso"></output>
+  {{ estado|json_script:"estado-taller" }}
+{% endblock %}

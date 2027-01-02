@@ -1,4 +1,59 @@
-# Arquitectura
+# Arquitectura de EDITRONIC
+
+## Aplicación Django
+
+```text
+EDITRONIC/
+├─ editronic/                  configuración del proyecto
+│  ├─ settings.py              aplicaciones, BD y recursos
+│  └─ urls.py                  rutas generales (admin + aplicación)
+├─ taller/
+│  ├─ urls.py                  rutas del taller
+│  ├─ views.py                 solicitudes, autenticación y API
+│  ├─ models.py                entidades y relaciones de datos
+│  ├─ caja.py, clientes.py, equipos.py, ventas.py, facturas.py
+│  ├─ migrations/              esquema versionado
+│  ├─ templates/taller/
+│  │  ├─ base.html             HTML y recursos comunes
+│  │  ├─ panel_base.html       menú, barra y estado compartidos
+│  │  ├─ login.html            formulario de acceso
+│  │  └─ *.html                pantallas de los seis módulos internos
+│  ├─ static/
+│  │  ├─ css/                  estilos de Django
+│  │  ├─ js/                   interfaz conectada con Django
+│  │  └─ assets/               iconos
+│  ├─ tests/                   pruebas de cada módulo
+│  ├─ demo/                    datos ficticios
+│  └─ management/commands/     comando datos_demo
+├─ app/                        prototipo independiente de GitHub Pages
+├─ docs/
+├─ .env.example                referencia de configuración
+├─ manage.py
+└─ requirements.txt
+```
+
+El navegador solicita una URL, `editronic/urls.py` delega en `taller/urls.py`
+y `views.py` ejecuta la lógica correspondiente. Las pantallas heredan
+`base.html`; las pantallas internas comparten `panel_base.html`.
+El servidor guarda los datos con los modelos de Django y la base SQLite local.
+
+Para agregar un módulo, crear su plantilla dentro de `taller/templates/taller/`
+que herede de `panel_base.html`, registrar la ruta en `taller/urls.py`,
+usar los recursos de `taller/static/` y añadir las pruebas correspondientes.
+No copiar las vistas o los catálogos ficticios del prototipo como lógica del servidor.
+
+La carpeta `app/` mantiene su propia copia de los estilos e iconos para seguir
+funcionando en GitHub Pages sin Python. Los recursos de Django están bajo
+`taller/static/` y se mantienen de forma independiente. Si una mejora visual
+debe aparecer en las dos versiones, actualizar ambas de forma explícita.
+
+La carpeta `media/` es el destino local reservado para futuros archivos
+subidos. No se versiona ni se habilitan cargas nuevas con esta reorganización.
+
+Ejecutar `python manage.py check`, `python manage.py test` y
+`python manage.py makemigrations --check --dry-run` antes de abrir un Pull Request.
+
+## Prototipo original (GitHub Pages)
 
 ```
 EDITRONIC/

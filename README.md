@@ -1,8 +1,8 @@
 # EDITRONIC
 
-## Avance Django: Login, Inicio y Caja (Jimmy)
+## Aplicación Django
 
-En esta rama se migra el trabajo de Login, Inicio y Caja con asistencia de IA. La maqueta de GitHub Pages en `app/` permanece intacta.
+EDITRONIC utiliza Django para la lógica y la persistencia de los siete módulos implementados. La maqueta original de GitHub Pages en `app/` se conserva como demostración estática independiente; no utiliza la base de datos del servidor.
 
 Ejecutar desde CMD:
 
@@ -23,11 +23,11 @@ Pruebas: `python manage.py test`. No se han probado PostgreSQL ni un despliegue 
 
 Sistema de gestión técnica y ventas para un taller: equipos que entran, se reparan y se entregan, junto con la venta de productos y la caja.
 
-Fase actual: avance visual en HTML, CSS y JavaScript puros, con datos ficticios en arrays. El proyecto final usará Django con PostgreSQL.
+Fase actual: aplicación Django con SQLite local y prototipo estático independiente. PostgreSQL está previsto para una etapa posterior.
 
-## Cómo ejecutarlo
+## Cómo ejecutar únicamente el prototipo estático
 
-Necesita un servidor local. Si `index.html` se abre con doble clic, el navegador bloquea los módulos de JavaScript y no se puede iniciar sesión.
+GitHub Pages: https://jnievess-lang.github.io/EDITRONIC/app/index.html. Para usarlo localmente, necesita un servidor local. Si `index.html` se abre con doble clic, el navegador bloquea los módulos de JavaScript y no se puede iniciar sesión.
 
 **Opción 1: VS Code.** No requiere Python.
 
@@ -46,6 +46,30 @@ Abrir <http://localhost:4100>. Se detiene con `Ctrl + C`.
 El correo y la contraseña de ejemplo están en [usuarios.js](app/js/datos/usuarios.js).
 
 ## Arquitectura
+
+La aplicación Django centraliza sus rutas, pruebas, plantillas y recursos estáticos en `taller/`. Los archivos de `app/` no son necesarios para ejecutarla.
+
+```text
+editronic/              configuración y rutas generales
+taller/
+├─ urls.py              rutas de la aplicación
+├─ views.py             autenticación y solicitudes
+├─ models.py            modelos de datos
+├─ migrations/         historial de la estructura de datos
+├─ templates/taller/   base, panel compartido y pantallas
+├─ static/             CSS, JS y recursos de Django
+├─ tests/              pruebas por módulo y de arquitectura
+├─ management/         comando de datos ficticios
+└─ demo/               catálogos y productos ficticios
+docs/                  documentación
+manage.py              comandos de Django
+requirements.txt       dependencias
+.env.example           variables de entorno de ejemplo
+```
+
+La configuración conserva SQLite y las cuatro migraciones existentes. Se mantienen las URLs del navegador y los nombres usados por JavaScript. La clave local, `db.sqlite3`, `venv/`, `.env` y `media/` no se suben a Git. `.env.example` es una referencia: Django lee las variables del entorno del proceso, no carga el archivo automáticamente.
+
+### Prototipo estático (GitHub Pages)
 
 ```
 app/
@@ -81,3 +105,5 @@ Cómo agregar una pantalla: [docs/arquitectura.md](docs/arquitectura.md).
 **Daniel**
 - [x] Ventas
 - [x] Facturas
+
+La reorganización de arquitectura fue preparada con asistencia de IA para revisión del equipo; no reemplaza la lógica ni las contribuciones existentes.
