@@ -1,0 +1,47 @@
+/* ---------- Color ---------- */
+:root {
+  --fondo: #f4f4f5; --superficie: #fff; --superficie-2: #fafafa; --linea: #e4e4e7;
+  --tinta: #09090b; --tinta-2: #52525c; --inversa: #fff; --inversa-2: #a1a1ab; --azul: #2559ed; --azul-claro: #8fa9ff; --error: #c2185b;
+  --velo-linea: #ffffff14; --velo: #ffffff1f; --velo-fuerte: #ffffff33; --cortina: #09090b66;
+  --pila-1: #c9d3f0; --pila-2: #dfe4f4; --menta-fondo: #23e6af1f; --menta-texto: #7df0cf;
+}
+
+/* ---------- Degradados ---------- */
+:root {
+  --menta: linear-gradient(110deg, #23e6af 37%, #63e8f9 92%);
+  --rosa: linear-gradient(118deg, #f58ac0 20%, #fbb590 97%);
+  --violeta: linear-gradient(76deg, #6a4cff, #2458ed 76%);
+  --negro: radial-gradient(70% 45% at 45% 4%, #2f2f33, transparent), #050506;
+  --tecla: radial-gradient(90% 130% at 40% 0, #4a4a50, transparent), #18181b;
+  --malla:
+    radial-gradient(70% 90% at 0 0, #d9c8f7, transparent),
+    radial-gradient(60% 70% at 55% 0, #38d9ee, transparent),
+    radial-gradient(80% 110% at 100% 100%, #0a0a5c 20%, transparent),
+    radial-gradient(90% 90% at 0 100%, #5b3fd0 10%, transparent),
+    #2a6bd6;
+  --malla-texto: linear-gradient(transparent 25%, #0a0a5c8c), var(--malla);
+}
+
+/* ---------- Letra ---------- */
+:root {
+  --letra: Satoshi, system-ui, sans-serif;
+  --t-mini: .75rem; --t-chica: .875rem; --t-base: 1rem; --t-titulo: 1.25rem; --t-cifra: 1.5rem; --t-pantalla: 2rem; --t-grande: 2.5rem; --t-portada: 3.5rem;
+}
+
+/* ---------- Forma, espacio y movimiento ---------- */
+:root {
+  --r-s: 8px; --r-m: 16px; --r-l: 24px; --r-panel: 20px; --r-max: 999px;
+  --e-xs: 8px; --e-s: 12px; --e-m: 16px; --e-l: 24px; --e-xl: 32px;
+  --separacion: 12px; --margen: 12px;
+  --sombra-tecla: 0 3px 0 #000, 0 -1px 0 #ffffff4d, 0 5px 5px #00000021, 0 12px 10px #00000024;
+  --sombra-tecla-baja: 0 1px 0 #000, 0 2px 4px #00000033;
+  --sombra-suave: 0 8px 24px #8383833d; --sombra-flotante: 0 8px 24px #83838333, 0 24px 48px #09090b29;
+  --salida: cubic-bezier(.23, 1, .32, 1); --cajon: cubic-bezier(.32, .72, 0, 1); --rodar: cubic-bezier(.5, 1, .89, 1);
+}
+
+@media (min-width: 1024px) {
+  :root { --t-pantalla: 2.5rem; --r-panel: 32px; --separacion: 16px; --margen: 16px; }
+}
+@media (min-width: 1200px) {
+  :root { --margen: 24px; }
+}

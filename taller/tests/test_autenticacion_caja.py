@@ -50,7 +50,7 @@ class CajaTest(TestCase):
 
     def operar(self, accion, datos, status=200, revision=None):
         import json
-        from .models import Revision
+        from taller.models import Revision
         if revision is None:
             revision = Revision.objects.get(pk=1).version
         r = self.client.post(reverse('operar'), json.dumps({'accion': accion, 'datos':datos,'revision':revision}), content_type='application/json')
@@ -58,7 +58,7 @@ class CajaTest(TestCase):
         return r.json()
 
     def test_apertura_movimiento_y_cierre(self):
-        from .models import SesionCaja, MovimientoCaja, MetodoPago
+        from taller.models import SesionCaja, MovimientoCaja, MetodoPago
         self.assertContains(self.client.get(reverse('caja')), 'estado-taller')
         self.operar('abrir_caja',{'base_inicial':15000})
         caja = SesionCaja.objects.get(fecha_cierre__isnull=True)
@@ -73,7 +73,7 @@ class CajaTest(TestCase):
         self.assertEqual(SesionCaja.objects.get(fecha_cierre__isnull=True).base_inicial,10000)
 
     def test_conflicto_validaciones_y_permisos(self):
-        from .models import Revision, SesionCaja
+        from taller.models import Revision, SesionCaja
         rev = Revision.objects.get(pk=1).version
         self.operar('abrir_caja',{'base_inicial':-1},400)
         self.assertEqual(Revision.objects.get(pk=1).version,rev)
@@ -87,7 +87,7 @@ class CajaTest(TestCase):
         self.assertEqual(self.client.post(reverse('operar'), '{}', content_type='application/json').status_code, 401)
 
     def test_demo_no_reemplaza_datos(self):
-        from .models import SesionCaja, MetodoPago
+        from taller.models import SesionCaja, MetodoPago
         self.operar('abrir_caja',{'base_inicial':123})
         with override_settings(DEBUG=True):
             call_command('datos_demo',verbosity=0)

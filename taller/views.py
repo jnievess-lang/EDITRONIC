@@ -41,7 +41,7 @@ def entrada(request):
                 return redirect('inicio')
             cache.set(llave, intentos + 1, timeout=300)
             error = 'El correo o la contraseña no son correctos.'
-    return render(request, 'taller/entrada.html', {'error': error, 'correo': correo})
+    return render(request, 'taller/login.html', {'error': error, 'correo': correo})
 
 @never_cache
 @ensure_csrf_cookie

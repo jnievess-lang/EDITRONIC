@@ -1,21 +1,13 @@
+{% extends "taller/base.html" %}
 {% load static %}
-<!doctype html>
-<html lang="es-EC">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f4f5">
-  <title>Iniciar sesión · Editronic</title>
-  <link rel="icon" href="{% static 'assets/iconos/sello.svg' %}">
-  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
-  <link rel="stylesheet" href="{% static 'css/base/tokens.css' %}">
-  <link rel="stylesheet" href="{% static 'css/base/base.css' %}">
-  <link rel="stylesheet" href="{% static 'css/componentes/componentes.css' %}">
+{% block titulo %}Iniciar sesión · Editronic{% endblock %}
+{% block estilos %}
   <link rel="stylesheet" href="{% static 'css/modulos/entrada.css' %}">
+{% endblock %}
+{% block scripts %}
   <script type="module" src="{% static 'js/vistas/entrada.js' %}"></script>
-</head>
-<body>
+{% endblock %}
+{% block cuerpo %}
   <header class="portada pila">
     <p class="portada-marca"><img src="{% static 'assets/iconos/sello.svg' %}" alt="" width="40" height="40"><strong>Editronic</strong></p>
     <p class="portada-lema"><strong>Gestión técnica y ventas</strong> en un solo sistema</p>
@@ -49,5 +41,4 @@
       <button class="boton boton-tecla" type="submit">Iniciar sesión</button>
     </form>
   </main>
-</body>
-</html>
+{% endblock %}

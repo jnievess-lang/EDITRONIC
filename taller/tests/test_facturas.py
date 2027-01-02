@@ -4,8 +4,8 @@ from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
-from .models import Cliente, Producto, Factura, Revision, SesionCaja
-from .ventas import stock, neto
+from taller.models import Cliente, Producto, Factura, Revision, SesionCaja
+from taller.ventas import stock, neto
 
 class FacturasTest(TestCase):
     @classmethod

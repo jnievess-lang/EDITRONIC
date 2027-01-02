@@ -4,8 +4,8 @@ from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
-from .models import Cliente, OrdenReparacion, Equipo, Revision
-from .equipos import estado_actual
+from taller.models import Cliente, OrdenReparacion, Equipo, Revision
+from taller.equipos import estado_actual
 
 class EquiposTest(TestCase):
     @classmethod
