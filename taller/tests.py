@@ -32,7 +32,7 @@ class AutenticacionTest(TestCase):
         r = self.client.get(reverse('inicio'))
         self.assertContains(r, 'estado-taller')
         self.assertContains(r, 'Panel principal')
-        self.assertFalse(r.context['estado']['ordenes_disponibles'])
+        self.assertTrue(r.context['estado']['ordenes_disponibles'])
         self.assertNotContains(r, 'taller2026')
         from django.contrib.staticfiles import finders
         for ruta in ('js/vistas/inicio.js', 'css/modulos/inicio.css', 'assets/iconos/iconos.svg'):

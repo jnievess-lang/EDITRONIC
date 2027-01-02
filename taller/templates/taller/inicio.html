@@ -49,12 +49,12 @@
       </div>
       <form id="buscador" class="campo buscador" role="search">
         <svg class="icono" aria-hidden="true"><use href="{% static 'assets/iconos/iconos.svg' %}#buscar"/></svg>
-        <input id="buscar" type="search" placeholder="Búsqueda pendiente de integración" disabled aria-label="Buscar equipo o cliente" autocomplete="off" enterkeyhint="search">
+        <input id="buscar" type="search" placeholder="Buscar equipo o cliente" aria-label="Buscar equipo o cliente" autocomplete="off" enterkeyhint="search">
         <button class="redondo" type="reset" aria-label="Borrar búsqueda">
           <svg class="icono" aria-hidden="true"><use href="{% static 'assets/iconos/iconos.svg' %}#cerrar"/></svg>
         </button>
       </form>
-      <a class="boton boton-tecla" href="#equipos">Registrar equipo</a>
+      <a class="boton boton-tecla" href="gestion/equipos.html#registrar">Registrar equipo</a>
     </header>
 
     <div class="panel">
@@ -66,12 +66,12 @@
           <div id="acciones" class="acciones"></div>
         </section>
 
-        <a id="destacado" class="destacado pila resumen" href="#equipos"></a>
+        <a id="destacado" class="destacado pila resumen" href="gestion/equipos.html?grupo=reparado"></a>
 
         <section class="tarjeta" aria-labelledby="titulo-ordenes">
           <div class="tarjeta-titulo">
             <h2 id="titulo-ordenes" aria-live="polite"></h2>
-            <a class="boton boton-claro boton-corto resumen" href="#equipos">Ver todas</a>
+            <a class="boton boton-claro boton-corto resumen" href="gestion/equipos.html">Ver todas</a>
           </div>
           <table class="tabla ordenes" role="table" aria-labelledby="titulo-ordenes">
             <thead role="rowgroup">

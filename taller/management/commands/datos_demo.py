@@ -1,7 +1,7 @@
 """Crea una cuenta ficticia de desarrollo sin cambiar cuentas existentes."""
 import os
 from django.conf import settings
-from taller.models import MetodoPago, Revision, Tarifa, TipoIdentificacion, Cliente
+from taller.models import MetodoPago, Revision, Tarifa, TipoIdentificacion, Cliente, EstadoOrden, TipoEquipo, Marca
 from taller.demo_carga import cargar_catalogo
 from django.db import transaction
 from django.utils import timezone
@@ -23,6 +23,9 @@ class Command(BaseCommand):
         for nombre, es_efectivo in [('Efectivo', True), ('Transferencia', False), ('Tarjeta', False)]:
             MetodoPago.objects.get_or_create(nombre=nombre, defaults={'es_efectivo': es_efectivo, 'activo': True})
         Revision.objects.get_or_create(pk=1)
+        cargar_catalogo('estadosorden', EstadoOrden)
+        cargar_catalogo('tiposequipo', TipoEquipo)
+        cargar_catalogo('marcas', Marca)
         cargar_catalogo('tarifas', Tarifa)
         cargar_catalogo('tiposidentificacion', TipoIdentificacion)
         tipo = TipoIdentificacion.objects.filter(codigo='consumidor_final').first()

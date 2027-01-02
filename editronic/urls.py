@@ -9,6 +9,7 @@ urlpatterns = [
     path('html/inicio.html', views.inicio, name='inicio'),
     path('html/caja.html', views.caja, name='caja'),
     path('html/gestion/clientes.html', views.gestion, {'pagina': 'clientes'}, name='clientes'),
+    path('html/gestion/equipos.html', views.gestion, {'pagina': 'equipos'}, name='equipos'),
     path('api/operar/', views.operar, name='operar'),
     path('salir/', views.salir, name='salir'),
 ]
