@@ -1,10 +1,10 @@
 # EDITRONIC
 
-## Avance Django: autenticación y panel (Jimmy)
+## Avance Django: Login, Inicio y Caja (Jimmy)
 
 En esta rama se migra el trabajo de Login, Inicio y Caja con asistencia de IA. La maqueta de GitHub Pages en `app/` permanece intacta.
 
-Ejecutar desde CMD: 
+Ejecutar desde CMD:
 
 ```bat
 python -m venv venv
@@ -17,7 +17,9 @@ python manage.py runserver
 
 Abrir http://127.0.0.1:8000/. Cuenta de prueba local: `edison@editronic.test` / `taller2026`. No usar en producción.
 
-Los otros módulos se integrarán por separado.
+La caja se abre desde el panel. Sus sesiones, movimientos y cierres se guardan en SQLite con validación en el servidor y control de solicitudes concurrentes. La cuenta demo y los métodos de pago se crean sin borrar datos. Los indicadores de equipos están pendientes de integración con el módulo de Génesis, y ventas/facturas de Daniel se integrarán por separado.
+
+Pruebas: `python manage.py test`. No se han probado PostgreSQL ni el despliegue en producción. La interfaz de caja no crea facturas.
 
 Sistema de gestión técnica y ventas para un taller: equipos que entran, se reparan y se entregan, junto con la venta de productos y la caja.
 

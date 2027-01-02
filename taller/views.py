@@ -1,4 +1,11 @@
 """Autenticación del taller mediante sesiones de Django."""
+import json
+from django.db import transaction, IntegrityError, OperationalError
+from django.db.models import F
+from django.http import JsonResponse
+from django.core.exceptions import ObjectDoesNotExist
+from .caja import estado_caja, OPERACIONES, Regla
+from .models import Revision
 from django.contrib.auth import authenticate, login, logout
 from django.core.cache import cache
 from django.shortcuts import render, redirect
@@ -47,5 +54,42 @@ def estado_panel(usuario):
     # No se crean tablas de otros integrantes. Se integrarán a través de este estado.
     return {'sesion': {'usuario_id': usuario.pk, 'nombre': usuario.get_full_name() or usuario.username,
                        'cargo': 'Administrador' if usuario.is_staff else 'Personal del taller'},
-            'modulos': ['inicio'], 'sesionescaja': [], 'movimientoscaja': [],
+            'modulos': ['inicio', 'caja'], **estado_caja(),
             'ordenes_disponibles': False}
+
+
+@never_cache
+@ensure_csrf_cookie
+@require_http_methods(['GET'])
+def caja(request):
+    if not request.user.is_authenticated:
+        return redirect('entrada')
+    return render(request, 'taller/caja.html', {'estado': estado_panel(request.user)})
+
+@never_cache
+@require_POST
+def operar(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({'error': 'Inicia sesión nuevamente.'}, status=401)
+    try:
+        if len(request.body) > 100_000:
+            raise Regla('Solicitud demasiado grande.')
+        cuerpo = json.loads(request.body)
+        if not isinstance(cuerpo, dict):
+            raise Regla('Solicitud inválida.')
+        accion, datos, revision = cuerpo.get('accion'), cuerpo.get('datos'), cuerpo.get('revision')
+        if not isinstance(accion, str) or accion not in OPERACIONES or not isinstance(datos, dict) or type(revision) is not int:
+            raise Regla('Operación no permitida.')
+        with transaction.atomic():
+            Revision.objects.get_or_create(pk=1)
+            if not Revision.objects.filter(pk=1,version=revision).update(version=F('version') + 1):
+                return JsonResponse({'error':'Los datos cambiaron. Actualiza la página.'},status=409)
+            OPERACIONES[accion](datos,request.user)
+            estado = estado_panel(request.user)
+        return JsonResponse({'resultado':{},'estado':estado})
+    except Regla as e:
+        return JsonResponse({'error':str(e)},status=400)
+    except (ValueError, TypeError, KeyError, ObjectDoesNotExist):
+        return JsonResponse({'error':'Datos inválidos o registro no encontrado.'},status=400)
+    except (IntegrityError, OperationalError):
+        return JsonResponse({'error':'Conflicto al guardar. Actualiza e intenta nuevamente.'},status=409)
