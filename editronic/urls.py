@@ -4,5 +4,8 @@ from taller import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.inicio, name='inicio'),
+    path('', views.entrada, name='entrada'),
+    path('index.html', views.entrada),
+    path('html/inicio.html', views.inicio, name='inicio'),
+    path('salir/', views.salir, name='salir'),
 ]

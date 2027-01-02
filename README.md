@@ -1,5 +1,24 @@
 # EDITRONIC
 
+## Avance Django: autenticación (Jimmy)
+
+En esta rama se migra el trabajo de Login, Inicio y Caja con asistencia de IA. La maqueta de GitHub Pages en `app/` permanece intacta.
+
+Ejecutar desde CMD: 
+
+```bat
+python -m venv venv
+venv\Scripts\activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py datos_demo
+python manage.py runserver
+```
+
+Abrir http://127.0.0.1:8000/. Cuenta de prueba local: `edison@editronic.test` / `taller2026`. No usar en producción.
+
+Los otros módulos se integrarán por separado.
+
 Sistema de gestión técnica y ventas para un taller: equipos que entran, se reparan y se entregan, junto con la venta de productos y la caja.
 
 Fase actual: avance visual en HTML, CSS y JavaScript puros, con datos ficticios en arrays. El proyecto final usará Django con PostgreSQL.
