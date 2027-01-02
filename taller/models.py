@@ -41,3 +41,32 @@ class MovimientoCaja(models.Model):
 
 class Revision(models.Model):
     version = models.PositiveBigIntegerField(default=0)
+
+
+class Tarifa(models.Model):
+    tarifa_id = models.BigAutoField(primary_key=True)
+    nombre = models.CharField(max_length=255)
+    es_predeterminada = models.BooleanField(default=True)
+    activo = models.BooleanField(default=True)
+
+
+class TipoIdentificacion(models.Model):
+    tipo_identificacion_id = models.BigAutoField(primary_key=True)
+    codigo = models.CharField(max_length=255, unique=True)
+    nombre = models.CharField(max_length=255)
+    codigo_sri = models.CharField(max_length=255, null=True, blank=True)
+    activo = models.BooleanField(default=True)
+
+
+class Cliente(models.Model):
+    cliente_id = models.BigAutoField(primary_key=True)
+    uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+    tipo_identificacion = models.ForeignKey('TipoIdentificacion', on_delete=models.PROTECT, related_name="+")
+    identificacion = models.CharField(max_length=255, unique=True)
+    razon_social = models.CharField(max_length=255)
+    telefono = models.CharField(max_length=255, null=True, blank=True)
+    correo = models.CharField(max_length=255, null=True, blank=True)
+    direccion = models.TextField(null=True, blank=True)
+    tarifa = models.ForeignKey('Tarifa', on_delete=models.PROTECT, related_name="+")
+    activo = models.BooleanField(default=True)
+    fecha_creacion = models.DateTimeField()

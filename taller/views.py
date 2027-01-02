@@ -4,7 +4,10 @@ from django.db import transaction, IntegrityError, OperationalError
 from django.db.models import F
 from django.http import JsonResponse
 from django.core.exceptions import ObjectDoesNotExist
-from .caja import estado_caja, OPERACIONES, Regla
+from .caja import estado_caja, OPERACIONES as OPERACIONES_CAJA, Regla
+from .clientes import crear_cliente, estado_clientes
+
+OPERACIONES = {**OPERACIONES_CAJA, "cliente": crear_cliente}
 from .models import Revision
 from django.contrib.auth import authenticate, login, logout
 from django.core.cache import cache
@@ -54,7 +57,7 @@ def estado_panel(usuario):
     # No se crean tablas de otros integrantes. Se integrarán a través de este estado.
     return {'sesion': {'usuario_id': usuario.pk, 'nombre': usuario.get_full_name() or usuario.username,
                        'cargo': 'Administrador' if usuario.is_staff else 'Personal del taller'},
-            'modulos': ['inicio', 'caja'], **estado_caja(),
+            'modulos': ['inicio', 'caja', 'clientes'], **estado_caja(), **estado_clientes(),
             'ordenes_disponibles': False}
 
 
@@ -84,12 +87,21 @@ def operar(request):
             Revision.objects.get_or_create(pk=1)
             if not Revision.objects.filter(pk=1,version=revision).update(version=F('version') + 1):
                 return JsonResponse({'error':'Los datos cambiaron. Actualiza la página.'},status=409)
-            OPERACIONES[accion](datos,request.user)
+            resultado = OPERACIONES[accion](datos,request.user) or {}
             estado = estado_panel(request.user)
-        return JsonResponse({'resultado':{},'estado':estado})
+        return JsonResponse({'resultado':resultado,'estado':estado})
     except Regla as e:
         return JsonResponse({'error':str(e)},status=400)
     except (ValueError, TypeError, KeyError, ObjectDoesNotExist):
         return JsonResponse({'error':'Datos inválidos o registro no encontrado.'},status=400)
     except (IntegrityError, OperationalError):
         return JsonResponse({'error':'Conflicto al guardar. Actualiza e intenta nuevamente.'},status=409)
+
+
+@never_cache
+@ensure_csrf_cookie
+@require_http_methods(['GET'])
+def gestion(request, pagina):
+    if not request.user.is_authenticated:
+        return redirect('entrada')
+    return render(request, 'taller/' + pagina + '.html', {'estado': estado_panel(request.user)})

@@ -17,7 +17,7 @@ python manage.py runserver
 
 Abrir http://127.0.0.1:8000/. Cuenta de prueba local: `edison@editronic.test` / `taller2026`. No usar en producción.
 
-La caja se abre desde el panel. Sus sesiones, movimientos y cierres se guardan en SQLite con validación en el servidor y control de solicitudes concurrentes. La cuenta demo y los métodos de pago se crean sin borrar datos. Los indicadores de equipos están pendientes de integración con el módulo de Génesis, y ventas/facturas de Daniel se integrarán por separado.
+La caja se abre desde el panel. Sus sesiones, movimientos y cierres se guardan en SQLite con validación en el servidor y control de solicitudes concurrentes. La cuenta demo y los métodos de pago se crean sin borrar datos. Clientes (Génesis) se integra con registro y edición persistentes. Equipos y ventas/facturas se integrarán por separado.
 
 Pruebas: `python manage.py test`. No se han probado PostgreSQL ni el despliegue en producción. La interfaz de caja no crea facturas.
 
