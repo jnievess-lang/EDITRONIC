@@ -14,7 +14,7 @@ class AutenticacionTest(TestCase):
         self.assertRedirects(self.client.get(reverse('inicio')), '/')
         self.assertContains(self.client.get('/'), 'Entra a tu taller')
         self.assertRedirects(self.client.post('/', {'correo': self.usuario.username, 'clave': 'taller2026'}), reverse('inicio'))
-        self.assertContains(self.client.get(reverse('inicio')), 'EDITRONIC')
+        self.assertContains(self.client.get(reverse('inicio')), 'Panel principal')
         self.assertRedirects(self.client.post(reverse('salir')), '/')
         self.assertRedirects(self.client.get(reverse('inicio')), '/')
 
@@ -26,3 +26,14 @@ class AutenticacionTest(TestCase):
         self.assertRedirects(cliente.post('/', {'correo': self.usuario.username, 'clave':'taller2026', 'csrfmiddlewaretoken':token}), reverse('inicio'))
         self.assertNotEqual(self.usuario.password, 'taller2026')
         self.assertTrue(self.usuario.check_password('taller2026'))
+
+    def test_panel_y_recursos(self):
+        self.client.force_login(self.usuario)
+        r = self.client.get(reverse('inicio'))
+        self.assertContains(r, 'estado-taller')
+        self.assertContains(r, 'Panel principal')
+        self.assertFalse(r.context['estado']['ordenes_disponibles'])
+        self.assertNotContains(r, 'taller2026')
+        from django.contrib.staticfiles import finders
+        for ruta in ('js/vistas/inicio.js', 'css/modulos/inicio.css', 'assets/iconos/iconos.svg'):
+            self.assertTrue(finders.find(ruta))

@@ -36,9 +36,16 @@ def entrada(request):
 def inicio(request):
     if not request.user.is_authenticated:
         return redirect('entrada')
-    return render(request, 'inicio.html')
+    return render(request, 'taller/inicio.html', {'estado': estado_panel(request.user)})
 
 @require_POST
 def salir(request):
     logout(request)
     return redirect('entrada')
+
+def estado_panel(usuario):
+    # No se crean tablas de otros integrantes. Se integrarán a través de este estado.
+    return {'sesion': {'usuario_id': usuario.pk, 'nombre': usuario.get_full_name() or usuario.username,
+                       'cargo': 'Administrador' if usuario.is_staff else 'Personal del taller'},
+            'modulos': ['inicio'], 'sesionescaja': [], 'movimientoscaja': [],
+            'ordenes_disponibles': False}

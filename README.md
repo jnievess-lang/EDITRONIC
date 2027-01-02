@@ -1,6 +1,6 @@
 # EDITRONIC
 
-## Avance Django: autenticación (Jimmy)
+## Avance Django: autenticación y panel (Jimmy)
 
 En esta rama se migra el trabajo de Login, Inicio y Caja con asistencia de IA. La maqueta de GitHub Pages en `app/` permanece intacta.
 
