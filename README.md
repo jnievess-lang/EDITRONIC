@@ -106,4 +106,3 @@ Cómo agregar una pantalla: [docs/arquitectura.md](docs/arquitectura.md).
 - [x] Ventas
 - [x] Facturas
 
-La reorganización de arquitectura fue preparada con asistencia de IA para revisión del equipo; no reemplaza la lógica ni las contribuciones existentes.
