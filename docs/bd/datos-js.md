@@ -1,6 +1,6 @@
 # Forma de los datos en JS
 
-Los arrays de `app/js/datos/` imitan las tablas. Así, al migrar, cambia de dónde vienen los datos pero no su forma. Las columnas están en [entidades.md](entidades.md).
+Documento histórico de la fase de prototipado: los arrays de la antigua carpeta `app/js/datos/` imitaban las tablas. Esa carpeta ya no forma parte de la aplicación activa; Django gestiona el estado persistente. Las columnas están en [entidades.md](entidades.md).
 
 ## Reglas
 

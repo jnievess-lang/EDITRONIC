@@ -1,9 +1,0 @@
-/* ---------- Orden ---------- */
-.cobro { margin-top: var(--e-xs); }
-
-/* ---------- Tablet ---------- */
-/* «Esperando aprobación» ocupa más que «Pendiente»: las otras columnas se reparten el resto */
-@container (min-width: 640px) and (max-width: 979px) {
-  .ordenes td:nth-child(2), .ordenes td:nth-child(4) { width: 19%; }
-  .ordenes td:nth-child(3) { width: 22%; }
-}

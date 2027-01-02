@@ -10,6 +10,17 @@ from django.urls import reverse
 
 
 class RecursosTest(SimpleTestCase):
+    def test_estructura_unificada(self):
+        raiz = Path(settings.BASE_DIR)
+        self.assertFalse((raiz / 'app').exists())
+        self.assertFalse((raiz / 'templates').exists())
+        self.assertFalse((raiz / 'static').exists())
+        self.assertTrue((raiz / 'taller' / 'templates' / 'taller').is_dir())
+        self.assertTrue((raiz / 'taller' / 'static').is_dir())
+        self.assertEqual(settings.TEMPLATES[0]['DIRS'], [])
+        self.assertTrue(settings.TEMPLATES[0]['APP_DIRS'])
+        self.assertEqual(list(settings.STATICFILES_DIRS), [])
+
     def test_recursos_independientes_del_prototipo(self):
         static = Path(settings.BASE_DIR) / 'taller' / 'static'
         for modulo in ('entrada', 'inicio', 'caja', 'clientes', 'equipos', 'ventas', 'facturas'):

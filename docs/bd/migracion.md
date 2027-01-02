@@ -67,4 +67,4 @@ No hay referencias rotas. Los totales, el IVA, los pagos y los saldos de las 53 
 - **Django ya trae cinco de estas tablas.** Grupos y permisos hacen lo de `tbroles`, `tbpermisos` y `tbrolespermisos`. Sus sesiones reemplazan a `tbsesiones` y `tbrefreshtokens`, que solo hacen falta si el frontend queda separado y usa JWT. Quedarían 32 tablas de 37.
 - **Claves compuestas.** `tbpreciosproducto`, `tbproductosarchivos` y `tbordenesarchivos` llevan un `id` normal y un `UniqueConstraint`: el panel de Django no admite claves de dos columnas.
 - **Nombres y restricciones.** Las tablas conservan su nombre con `db_table`. Los `CHECK` y los índices parciales de [entidades.md](entidades.md) van en `Meta.constraints`.
-- **Dinero.** `app/` usa centavos enteros y la base `NUMERIC`. Al convertir se redondea: `Math.round(4.35 * 100)`, porque `4.35 * 100` da `434.99999999999994`.
+- **Dinero.** El prototipo histórico `app/` usaba centavos enteros y la base `NUMERIC`. Al convertir se redondea: `Math.round(4.35 * 100)`, porque `4.35 * 100` da `434.99999999999994`.
