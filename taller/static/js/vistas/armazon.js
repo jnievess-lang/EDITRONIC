@@ -56,6 +56,7 @@ function mostrarUsuario({ nombre, cargo }) {
 // Con replace, el botón Atrás no regresa al panel después de salir
 export function irAEntrada() {
   if (!leerSesion()) return location.replace('/');
+  sessionStorage.removeItem('editronic-venta');
   const form = document.createElement('form');
   form.method = 'POST';
   form.action = '/salir/';

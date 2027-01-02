@@ -1,0 +1,1 @@
+[{"categoria_producto_id":1,"nombre":"Accesorio","es_servicio":false,"activo":true},{"categoria_producto_id":2,"nombre":"Repuesto","es_servicio":false,"activo":true},{"categoria_producto_id":3,"nombre":"Equipo","es_servicio":false,"activo":true},{"categoria_producto_id":4,"nombre":"Servicio","es_servicio":true,"activo":true}]

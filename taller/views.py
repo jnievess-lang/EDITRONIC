@@ -7,8 +7,9 @@ from django.core.exceptions import ObjectDoesNotExist
 from .caja import estado_caja, OPERACIONES as OPERACIONES_CAJA, Regla
 from .clientes import crear_cliente, estado_clientes
 
-from .equipos import ingresar_equipo, avance_orden, estado_equipos
-OPERACIONES = {**OPERACIONES_CAJA, "cliente": crear_cliente, "ingreso_equipo": ingresar_equipo, "avance_orden": avance_orden}
+from .equipos import ingresar_equipo, estado_equipos
+from .ventas import venta, avance_orden, estado_ventas
+OPERACIONES = {**OPERACIONES_CAJA, "cliente": crear_cliente, "ingreso_equipo": ingresar_equipo, "avance_orden": avance_orden, "venta": venta}
 from .models import Revision
 from django.contrib.auth import authenticate, login, logout
 from django.core.cache import cache
@@ -58,7 +59,7 @@ def estado_panel(usuario):
     # Estado de los módulos integrados; ventas y facturas permanecen pendientes.
     return {'sesion': {'usuario_id': usuario.pk, 'nombre': usuario.get_full_name() or usuario.username,
                        'cargo': 'Administrador' if usuario.is_staff else 'Personal del taller'},
-            'modulos': ['inicio', 'caja', 'clientes', 'equipos'], **estado_caja(), **estado_clientes(), **estado_equipos(),
+            'modulos': ['inicio', 'caja', 'clientes', 'equipos', 'ventas'], **estado_caja(), **estado_clientes(), **estado_equipos(), **estado_ventas(),
             'ordenes_disponibles': True}
 
 

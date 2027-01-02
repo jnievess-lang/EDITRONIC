@@ -33,7 +33,7 @@ class EquiposTest(TestCase):
         self.assertContains(self.client.get(reverse('equipos')),orden.numero)
         self.operar('avance_orden',{'orden_reparacion_id':orden.pk,'codigo':'entregado','costo_estimado':5000})
         self.assertEqual(estado_actual(orden),'entregado')
-    def test_cobro_no_disponible(self):
+    def test_cobro_sin_costo_rechazado(self):
         r=self.operar('ingreso_equipo',{'cliente_id':self.cliente.pk,'tipo_equipo_id':1,'dano_reportado':'Prueba'})
         orden=OrdenReparacion.objects.get(numero=r['resultado']['numero'])
         self.operar('avance_orden',{'orden_reparacion_id':orden.pk,'codigo':'reparado','cobrar':True},400)
