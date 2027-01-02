@@ -1,12 +1,17 @@
 import { operar } from '../datos/estado.js';
 // Editronic · Equipos
 
+import { movimientoscaja } from '../datos/caja.js';
 import * as catalogos from '../datos/catalogos.js';
 import { clientes } from '../datos/clientes.js';
 import * as taller from '../datos/equipos.js';
+import { facturas } from '../datos/facturas.js';
+import { productos } from '../datos/productos.js';
 import { leerSesion } from '../datos/sesion.js';
+import { abrirVenta } from '../datos/ventas.js';
 import { cantidad, dinero, hora, tiempoDesde } from '../logica/calculos.js';
-import { buscarOrdenes, listarEquipos, listarHistorial, listarOrdenes, listarSiguientes, resumirEquipos, revisarAvance, revisarIngreso } from '../logica/equipos.js';
+import { buscarOrdenes, cobroOrden, listarEquipos, listarHistorial, listarOrdenes, listarSiguientes, porCobrar, resumirEquipos, revisarAvance, revisarIngreso } from '../logica/equipos.js';
+import { buscarVigente, listarFacturas } from '../logica/facturas.js';
 import { avisar, irAEntrada, mostrarArmazon } from './armazon.js';
 import { $, activarBuscador, chip, dato, escapar, filaOrden, hacerRodante, mostrarCoincidencias, mostrarErrores, mostrarFilas, opcion } from './piezas.js';
 
@@ -107,10 +112,10 @@ function mostrarOrden(uuid) {
   if (!orden) return;
   if (uuid !== abierta?.uuid) {
     const siguientes = listarSiguientes(orden.codigo, catalogos.estadosorden);
-    const factura = null;
+    const factura = buscarVigente(listarFacturas(facturas, movimientoscaja), orden.orden_reparacion_id);
     mostrarDatos(orden, !siguientes.length, factura);
     mostrarAvance(orden, siguientes);
-    $('#cobro').hidden = true;
+    $('#cobro').hidden = !porCobrar(orden, factura);
     abierta = orden;
   }
   $('#hoja-orden').showModal();
@@ -166,8 +171,12 @@ avance.addEventListener('submit', async evento => {
   if (conError) return conError.focus();
 
   const { orden_reparacion_id, numero, codigo } = abierta;
-  const resultado = await operar('avance_orden', {orden_reparacion_id, codigo: datos.codigo, ...revisado.orden, cobrar: false});
+  const resultado = await operar('avance_orden', {orden_reparacion_id, codigo: datos.codigo, ...revisado.orden, cobrar: Boolean(datos.cobrar)});
   if (!resultado) return;
+  if (datos.cobrar) {
+    abrirVenta(resultado.elegido);
+    return location.assign('ventas.html');
+  }
   abierta = undefined;
   terminar(avance, `Orden ${numero} guardada`);
   $('#contenido').focus({ preventScroll: true });
