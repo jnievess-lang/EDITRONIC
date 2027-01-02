@@ -1,55 +1,22 @@
-<!doctype html>
-<html lang="es-EC">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f4f5">
-  <title>Equipos · Editronic</title>
-  <link rel="icon" href="../../assets/iconos/sello.svg">
-  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
-  <link rel="stylesheet" href="../../css/base/tokens.css">
-  <link rel="stylesheet" href="../../css/base/base.css">
-  <link rel="stylesheet" href="../../css/componentes/componentes.css">
-  <link rel="stylesheet" href="../../css/componentes/armazon.css">
-  <link rel="stylesheet" href="../../css/modulos/equipos.css">
-  <script type="module" src="../../js/vistas/equipos.js"></script>
-</head>
-<body>
-  <a class="saltar" href="#contenido">Saltar al contenido</a>
-
-  <aside class="lateral">
-    <div class="marca">
-      <img src="../../assets/iconos/sello.svg" alt="" width="40" height="40">
-      <p class="etiqueta"><strong>Editronic</strong><small>Gestión técnica y ventas</small></p>
-      <button id="compactar" class="redondo" type="button" aria-label="Menú completo" aria-expanded="true">
-        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#panel"/></svg>
-      </button>
-    </div>
-    <nav id="menu" class="menu" aria-label="Menú principal"></nav>
-    <p class="caja-lateral"></p>
-  </aside>
-
-  <main id="contenido" class="contenido" tabindex="-1">
-    <div class="barra">
-      <p class="marca-movil"><img src="../../assets/iconos/sello.svg" alt="" width="36" height="36"><strong>Editronic</strong></p>
-      <p class="sello-estado"><svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#nube"/></svg>Guardado</p>
-      <a class="enlace solo-laptop" href="#sin-internet">Registro sin internet</a>
-      <div class="usuario solo-laptop"></div>
-      <button class="salir redondo solo-laptop" type="button" aria-label="Cerrar sesión" title="Cerrar sesión">
-        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#salir"/></svg>
-      </button>
-    </div>
-
+{% extends "panel_base.html" %}
+{% load static %}
+{% block titulo %}Equipos · Editronic{% endblock %}
+{% block estilos_modulo %}
+  <link rel="stylesheet" href="{% static 'css/modulos/equipos.css' %}">
+{% endblock %}
+{% block scripts %}
+  <script type="module" src="{% static 'js/vistas/equipos.js' %}"></script>
+{% endblock %}
+{% block contenido %}
     <header class="cabecera">
       <div>
         <h1>Equipos</h1>
       </div>
       <form id="buscador" class="campo buscador" role="search">
-        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#buscar"/></svg>
+        <svg class="icono" aria-hidden="true"><use href="{% static 'assets/iconos/iconos.svg' %}#buscar"/></svg>
         <input id="buscar" type="search" placeholder="Buscar equipo o cliente" aria-label="Buscar equipo o cliente" autocomplete="off" enterkeyhint="search">
         <button class="redondo" type="reset" aria-label="Borrar búsqueda">
-          <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#cerrar"/></svg>
+          <svg class="icono" aria-hidden="true"><use href="{% static 'assets/iconos/iconos.svg' %}#cerrar"/></svg>
         </button>
       </form>
       <button id="abrir-registro" class="boton boton-tecla" type="button">Registrar equipo</button>
@@ -84,7 +51,8 @@
         </table>
       </section>
     </div>
-  </main>
+{% endblock %}
+{% block dialogos %}
 
   <nav class="inferior" aria-label="Accesos principales">
     <div id="accesos"></div>
@@ -94,7 +62,7 @@
     <div class="tarjeta-titulo">
       <h2 id="titulo-hoja">Más opciones</h2>
       <button class="cerrar redondo" type="button" aria-label="Cerrar">
-        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#cerrar"/></svg>
+        <svg class="icono" aria-hidden="true"><use href="{% static 'assets/iconos/iconos.svg' %}#cerrar"/></svg>
       </button>
     </div>
     <nav id="modulos" aria-label="Más opciones"></nav>
@@ -108,14 +76,14 @@
     <div class="tarjeta-titulo">
       <h2 id="titulo-registro">Registrar equipo</h2>
       <button class="cerrar redondo" type="button" aria-label="Cerrar">
-        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#cerrar"/></svg>
+        <svg class="icono" aria-hidden="true"><use href="{% static 'assets/iconos/iconos.svg' %}#cerrar"/></svg>
       </button>
     </div>
     <form id="registro" class="formulario" novalidate>
       <div>
         <label for="cliente">Cliente</label>
         <div class="campo">
-          <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#buscar"/></svg>
+          <svg class="icono" aria-hidden="true"><use href="{% static 'assets/iconos/iconos.svg' %}#buscar"/></svg>
           <input id="cliente" type="search" placeholder="Nombre, cédula o teléfono" autocomplete="off" enterkeyhint="next" aria-describedby="error-cliente" autofocus>
         </div>
         <fieldset id="coincidencias" class="opciones coincidencias" aria-label="Clientes encontrados" hidden></fieldset>
@@ -125,7 +93,7 @@
         <label for="equipo">Equipo</label>
         <div class="campo">
           <select id="equipo" name="equipo_id" aria-describedby="error-equipo"></select>
-          <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#abajo"/></svg>
+          <svg class="icono" aria-hidden="true"><use href="{% static 'assets/iconos/iconos.svg' %}#abajo"/></svg>
         </div>
         <p id="error-equipo" class="error" role="alert"></p>
       </div>
@@ -137,7 +105,7 @@
           <label for="marca">Marca</label>
           <div class="campo">
             <select id="marca" name="marca_id" aria-describedby="error-marca"></select>
-            <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#abajo"/></svg>
+            <svg class="icono" aria-hidden="true"><use href="{% static 'assets/iconos/iconos.svg' %}#abajo"/></svg>
           </div>
           <p id="error-marca" class="error" role="alert"></p>
         </div>
@@ -185,7 +153,7 @@
     <div class="tarjeta-titulo">
       <h2 id="titulo-orden"></h2>
       <button class="cerrar redondo" type="button" aria-label="Cerrar">
-        <svg class="icono" aria-hidden="true"><use href="../../assets/iconos/iconos.svg#cerrar"/></svg>
+        <svg class="icono" aria-hidden="true"><use href="{% static 'assets/iconos/iconos.svg' %}#cerrar"/></svg>
       </button>
     </div>
     <dl id="datos-orden" class="datos"></dl>
@@ -213,7 +181,4 @@
     <h3>Historial</h3>
     <dl id="historial" class="datos"></dl>
   </dialog>
-
-  <output id="aviso" class="aviso"></output>
-</body>
-</html>
+{% endblock %}
