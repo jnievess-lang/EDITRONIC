@@ -41,7 +41,7 @@ def entrada(request):
                 return redirect('inicio')
             cache.set(llave, intentos + 1, timeout=300)
             error = 'El correo o la contraseña no son correctos.'
-    return render(request, 'login.html', {'error': error, 'correo': correo})
+    return render(request, 'taller/login.html', {'error': error, 'correo': correo})
 
 @never_cache
 @ensure_csrf_cookie
@@ -49,7 +49,7 @@ def entrada(request):
 def inicio(request):
     if not request.user.is_authenticated:
         return redirect('entrada')
-    return render(request, 'inicio.html', {'estado': estado_panel(request.user)})
+    return render(request, 'taller/inicio.html', {'estado': estado_panel(request.user)})
 
 @require_POST
 def salir(request):
@@ -70,7 +70,7 @@ def estado_panel(usuario):
 def caja(request):
     if not request.user.is_authenticated:
         return redirect('entrada')
-    return render(request, 'caja.html', {'estado': estado_panel(request.user)})
+    return render(request, 'taller/caja.html', {'estado': estado_panel(request.user)})
 
 @never_cache
 @require_POST
@@ -107,4 +107,4 @@ def operar(request):
 def gestion(request, pagina):
     if not request.user.is_authenticated:
         return redirect('entrada')
-    return render(request, pagina + '.html', {'estado': estado_panel(request.user)})
+    return render(request, 'taller/' + pagina + '.html', {'estado': estado_panel(request.user)})

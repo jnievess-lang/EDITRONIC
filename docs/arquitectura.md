@@ -15,21 +15,16 @@ EDITRONIC/
 │  ├─ migrations/             esquema versionado
 │  ├─ tests/                  pruebas de módulos y arquitectura
 │  ├─ demo/                   catálogos ficticios
-│  └─ management/commands/   comando datos_demo
-├─ templates/                  HTML de Django
-│  ├─ base.html
-│  ├─ panel_base.html
-│  ├─ login.html
-│  ├─ inicio.html
-│  ├─ caja.html
-│  ├─ clientes.html
-│  ├─ equipos.html
-│  ├─ ventas.html
-│  └─ facturas.html
-├─ static/
-│  ├─ css/
-│  ├─ js/
-│  └─ assets/
+│  ├─ management/commands/   comando datos_demo
+│  ├─ templates/taller/       base, panel y pantallas
+│  │  ├─ base.html
+│  │  ├─ panel_base.html
+│  │  ├─ login.html
+│  │  └─ *.html               módulos internos
+│  └─ static/
+│     ├─ css/
+│     ├─ js/
+│     └─ assets/
 ├─ docs/
 ├─ .env.example
 ├─ .gitignore
@@ -51,16 +46,16 @@ No se crean migraciones nuevas por esta reorganización de carpetas.
 
 ## Agregar un módulo
 
-1. Crear su plantilla en `templates/`, heredando de `panel_base.html`.
+1. Crear su plantilla en `taller/templates/taller/`, heredando de `panel_base.html`.
 2. Registrar su ruta en `taller/urls.py` y su lógica en `taller/`.
-3. Usar los recursos compartidos de `static/`; añadir CSS y JavaScript propios solo si hacen falta.
+3. Usar los recursos compartidos de `taller/static/`; añadir CSS y JavaScript propios solo si hacen falta.
 4. Añadir pruebas de ruta, permisos, persistencia y reglas de negocio.
 
 ## Capas JavaScript
 
-- `static/js/datos/`: adaptación del estado y las solicitudes de Django.
-- `static/js/logica/`: cálculos y validaciones de interfaz.
-- `static/js/vistas/`: representación de los datos y eventos del navegador.
+- `taller/static/js/datos/`: adaptación del estado y las solicitudes de Django.
+- `taller/static/js/logica/`: cálculos y validaciones de interfaz.
+- `taller/static/js/vistas/`: representación de los datos y eventos del navegador.
 - Las operaciones persistentes y validaciones decisivas se ejecutan en el servidor.
 
 ## Verificación

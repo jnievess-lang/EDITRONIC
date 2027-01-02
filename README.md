@@ -19,7 +19,7 @@ Abrir http://127.0.0.1:8000/. Cuenta de prueba local: `edison@editronic.test` / 
 
 La caja se abre desde el panel. Sus sesiones, movimientos y cierres se guardan en SQLite con validación en el servidor y control de solicitudes concurrentes. La cuenta demo y los métodos de pago se crean sin borrar datos. Clientes y Equipos (Génesis) se integran con registro, edición, historial y estados persistentes. El panel consulta las órdenes reales. Ventas (Daniel) se integra con precios, existencias, cobros de reparaciones y comprobantes internos calculados por Django. Facturas (Daniel) permite consultar comprobantes, registrar abonos y anular operaciones con devolución de caja e inventario. Se trata de comprobantes internos, no emisión electrónica SRI. Los productos y las existencias de demostración son ficticios.
 
-Pruebas: `python manage.py test`. No se han probado PostgreSQL ni un despliegue de Django en producción. Las pantallas independientes aún no implementadas (productos, inventario, compras, proformas, cuentas, empleados y configuración) permanecen pendientes.
+Verificación: `python manage.py check`, `python manage.py test`, `python manage.py makemigrations --check --dry-run` y `python manage.py collectstatic --noinput`. No se han probado PostgreSQL ni un despliegue de Django en producción. Las pantallas independientes aún no implementadas (productos, inventario, compras, proformas, cuentas, empleados y configuración) permanecen pendientes.
 
 Sistema de gestión técnica y ventas para un taller: equipos que entran, se reparan y se entregan, junto con la venta de productos y la caja.
 
@@ -27,7 +27,7 @@ Fase actual: aplicación Django con SQLite local. PostgreSQL está previsto para
 
 ## Arquitectura
 
-La aplicación Django centraliza la lógica y las pruebas en `taller/`; las plantillas y los recursos estáticos se organizan en carpetas de la raíz. La antigua maqueta estática se retiró del árbol activo y permanece accesible en el historial de Git. GitHub Pages no puede ejecutar el servidor Django.
+La aplicación Django centraliza la lógica, las pruebas, las plantillas y los recursos estáticos en `taller/`. La antigua maqueta estática se retiró del árbol activo y permanece accesible en el historial de Git. GitHub Pages no puede ejecutar el servidor Django.
 
 ```text
 editronic/              configuración y rutas generales
@@ -36,11 +36,11 @@ taller/
 ├─ views.py             autenticación y solicitudes
 ├─ models.py            modelos de datos
 ├─ migrations/         historial de la estructura de datos
+├─ templates/taller/   base, panel compartido y pantallas
+├─ static/             CSS, JS e iconos
 ├─ tests/              pruebas por módulo y de arquitectura
 ├─ management/         comando de datos ficticios
 └─ demo/               catálogos y productos ficticios
-templates/             base, panel compartido y pantallas
-static/                CSS, JS e iconos
 docs/                  documentación
 manage.py              comandos de Django
 requirements.txt       dependencias
